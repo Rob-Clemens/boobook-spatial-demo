@@ -1,0 +1,14 @@
+# Python packages. Python is only needed for the scripts that talk to
+# Google Earth Engine (all of step 2, two scripts in step 3 and the optional
+# map-layer script in step 4). Everything else is in R: see install_packages.R.
+#
+# Install with:  pip install -r requirements.txt
+earthengine-api
+numpy
+pandas
+rasterio
+matplotlib
+# the three below are only used by 04_occupancy_model/make_map_layers.py
+requests
+scipy
+pillow

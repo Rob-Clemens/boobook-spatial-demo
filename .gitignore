@@ -1,0 +1,17 @@
+# Files the scripts download or create. They are not ours to redistribute, or
+# are large, so they stay out of the repository. Run the scripts to make them.
+outputs/
+
+# Anything that must never be published: exact locations awaiting permission,
+# data shared with us under conditions, account details.
+data/private/
+*.env
+.env
+
+# Python and R clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.Rhistory
+.RData
+.Rproj.user/

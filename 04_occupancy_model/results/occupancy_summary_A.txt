@@ -1,0 +1,23 @@
+Southern Boobook occupancy, model A 
+Samples per chain 30000 | minutes 2.5 
+
+Has it settled?  largest Rhat 1.006 (want below 1.1) | smallest ESS 2679
+WAIC (lower is better): 3219.8  (recorders 729.1, night surveys 2490.7)
+
+Occupancy effects (per one spread of the covariate; an interval that
+excludes 0 means a clear effect):
+             covariate  mean    low high
+           (Intercept)  1.15  0.897 1.42
+ tree_cover_nearby_pct  0.41  0.030 0.79
+       canopy_height_m -0.03 -0.568 0.48
+                  ndvi  0.54  0.020 1.02
+     remnant_cover_pct -0.40 -0.932 0.15
+  people_per_km2_log10  0.43  0.066 0.80
+
+Recorder sites estimated occupied: 81 of 114 (95% interval 77 to 87); confirmed at 75
+Night-survey cells estimated occupied: 772 of 1034 (730 to 814); recorded in 477
+
+Chance a recorder confirms a Boobook in a week at an occupied site:
+  10 hours of recording: 0.23 (0.17 to 0.29)
+  25 hours of recording: 0.44 (0.37 to 0.50)
+  50 hours of recording: 0.62 (0.54 to 0.69)

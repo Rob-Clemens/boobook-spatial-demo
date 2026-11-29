@@ -1,0 +1,5 @@
+"minimum_per_region","value_kept_percent","sites_moved","fewest_in_a_region"
+0,100,0,10
+10,100,0,10
+15,99.9,8,15
+20,101.1,30,20

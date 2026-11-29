@@ -1,0 +1,4 @@
+"model","samples","waic","largest_rhat","smallest_ess","recorder_sites_occupied","minutes"
+"A",30000,3219.8,1.006,2679,81.4,2.5
+"B",30000,3222.1,1.006,2675,81.4,2.5
+"Bs",300000,3187.2,1.122,182,80.9,164.6
