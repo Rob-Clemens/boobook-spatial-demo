@@ -93,20 +93,16 @@ region <- rep(NA_integer_, n_cells)
 region[usable] <- north_to_south[groups$cluster]
 region_map <- rast(unsure_map); values(region_map) <- region
 
-# ---- cells that already have a recorder (if that table is available) ---------
+# ---- cells that already have a recorder ---------------------------------------
+# New recorders should not sit on top of old ones. The table lists the 1 km
+# cell of every recorder we already have (cell numbers as terra counts them).
 allowed <- usable
-existing_file <- file.path(step4, "outputs", "recorder_cell_weeks.csv")
-if (file.exists(existing_file)) {
-  # the 1 km cells that hold a recorder (cell numbers as terra counts them)
-  existing <- unique(read.csv(existing_file)$cell)
-  for (cell in existing) {
-    allowed <- allowed & sqrt((x - x[cell])^2 + (y - y[cell])^2) >
-      away_from_existing_km * 1000 + 500
-  }
-  cat("Existing recorders:", length(existing), "cells kept clear\n")
-} else {
-  cat("No table of existing recorders found: none are avoided\n")
+existing <- unique(read.csv("../data/recorder_weeks_1km.csv")$cell)
+for (cell in existing) {
+  allowed <- allowed & sqrt((x - x[cell])^2 + (y - y[cell])^2) >
+    away_from_existing_km * 1000 + 500
 }
+cat("Existing recorders:", length(existing), "cells kept clear\n")
 
 # ---- a helper: uncertainty within reach of every cell -----------------------
 # A round window, reach_km cells in radius. focal() slides it over the map

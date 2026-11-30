@@ -38,6 +38,25 @@ into [Ecosounds](https://www.ecosounds.org) and
 [Open Ecoacoustics](https://openecoacoustics.org), and we recommend using
 them there.
 
+## Every map comes with a map of how sure we are
+
+One idea runs through all the steps. A prediction on a map is half the
+result. The other half is where to trust it, and we think that half is
+left out too often.
+
+![Boobook occupancy, and how unsure we are](04_occupancy_model/figures/occupancy_maps_Bs.png)
+
+*From step 4. Left: the chance each 1 km cell holds Boobooks. Right: how
+unsure we are, lowest near the recorders and surveys and highest far from
+them.*
+
+| Step | What its uncertainty map shows |
+|---|---|
+| [3](03_habitat_model) | Four ways the habitat map could have come out differently: another sample of records, fewer records, another method, another choice of records |
+| [4](04_occupancy_model) | Two models of the same data. One looks sure everywhere. The other admits how little it knows away from the recorders |
+| [5](05_where_to_put_recorders) | The uncertainty map put to work: it decides where the next recorders go |
+| [7](07_bird_communities) | Sixteen species maps, each with its own map of uncertainty |
+
 ## What to install
 
 **R, version 4.2 or newer.** This installs every R package the repository
@@ -100,7 +119,7 @@ Each step says clearly which of its inputs are real.
 |---|---|
 | 1 | Yes |
 | 2, 3 | Yes, with a free Earth Engine account |
-| 4 | Scripts (a) and the optional map-layer script run for anyone. The model itself needs the sound-recorder results, which are waiting for permission to publish. Its results and maps are included so you can follow the method |
+| 4 | Yes. The spatial version of the model takes about three hours, so its maps are included |
 | 5, 6 | Yes, using the maps included from steps 3 and 4 |
 | 7 | Yes, with R alone and no accounts |
 

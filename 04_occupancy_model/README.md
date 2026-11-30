@@ -77,10 +77,10 @@ Rscript fit_occupancy.R B
 Rscript map_occupancy.R B
 ```
 
-> **Not everything runs yet.** Script (a) and the optional script run for
-> anyone. Scripts (b) to (d) need the recorder results, which are not
-> public yet (see [`../data/README.md`](../data/README.md)). The results
-> below are from our run, so you can follow the method in the meantime.
+Every script in this step runs for anyone. The recorder results are in the
+repository as [`../data/recorder_weeks_1km.csv`](../data/recorder_weeks_1km.csv):
+one row for each recorder and week, with each recorder placed by the 1 km
+cell it sat in. They are shared with the agreement of BirdLife Australia.
 
 ## The map layers
 

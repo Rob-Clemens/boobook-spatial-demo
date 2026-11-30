@@ -11,6 +11,7 @@ licence and credit stay with the data.
 | `covariates_1km.tif` | Five 1 km map layers used by the occupancy model (see below). | `04_occupancy_model/make_map_layers.py`, from the open sources below |
 | `alphaearth_1km.tif` | AlphaEarth satellite embeddings on the 1 km grid: 128 layers (`latest_A00` to `latest_A63` for 2024, `mean_A00` to `mean_A63` for the mean of 2017 to 2024). Stored as whole numbers: divide by 10,000. Used in step 7. | `02_alphaearth/python/04_download_1km_grid.py`, from Google Earth Engine |
 | `threat_layers_1km.tif` | Three 1 km layers used in step 7, each from 0 to 1: `development`, `fire`, `unprotected` (see below). | `07_bird_communities/make_threat_layers.R`, from the public map services below |
+| `recorder_weeks_1km.csv` | Weekly Southern Boobook results from 114 sound recorders, 2020 to 2023 (see below). Used in steps 4 and 5. | This project |
 
 ## The five map layers, their sources and licences
 
@@ -92,11 +93,27 @@ version number.
 | Record counts for 16 bird species | Atlas of Living Australia (step 7) | As above |
 | AlphaEarth embeddings at 10 m | Google Earth Engine (step 2) | Very large, and free to query at the source |
 
+## The sound-recorder table
+
+`recorder_weeks_1km.csv` has one row for every recorder and every week it
+ran: 854 rows from 114 recorders.
+
+| Column | Meaning |
+|---|---|
+| `site_key` | A neutral label for the recorder: `rec_001` to `rec_114` |
+| `cell` | The 1 km cell of `study_area_1km.tif` the recorder sat in, numbered the way the R package terra numbers cells |
+| `cell_lon`, `cell_lat` | The centre of that cell, in degrees |
+| `iso_year`, `iso_week` | The week (weeks run Monday to Sunday) |
+| `effort_hours` | Hours of recording that week |
+| `boobook_detected` | 1 if a person listened and confirmed a Southern Boobook call that week, otherwise 0 |
+
+Recorders are placed by their 1 km cell, not their exact position. That is
+all the models need, and several recorders can share a cell. The table is
+shared with the agreement of BirdLife Australia, which does not consider
+the Southern Boobook a sensitive species.
+
 ## The `private` folder
 
 A folder called `data/private/` is listed in `.gitignore`, so anything in
-it is never published. At present it holds one file that step 4 needs:
-
-| File | What it is | Why it is not public yet |
-|---|---|---|
-| `recorder_weeks_exact.csv` | Weekly Boobook results from 114 sound recorders, with exact recorder positions | Waiting for the data owner's permission to publish recorder locations |
+it is never published. Nothing in this repository needs it. We use it for
+the exact recorder positions, which we keep to ourselves.

@@ -1,0 +1,5 @@
+"question","median_spread_of_rank","one_cell_in_ten_above","where_no_bird_records_nearby","where_15_or_more_records"
+"Re-draw the records (all records, 2044 points)",0.029,0.056,0.029,0.028
+"Re-draw the records (breeding-season places, 70 points)",0.112,0.175,0.116,0.053
+"Change the method (linear classifier or MaxEnt)",0.02,0.059,0.021,0.017
+"Change the records (all, or breeding-season places)",0.063,0.183,0.062,0.061

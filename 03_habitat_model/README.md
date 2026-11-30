@@ -52,7 +52,7 @@ choose *Session > Set Working Directory > To Source File Location* first.
 | c | [`select_breeding_places.R`](select_breeding_places.R) | R | Picks out breeding-season places | seconds |
 | d | [`fit_habitat_models.R`](fit_habitat_models.R) | R | Fits and tests the models | 10 minutes |
 | e | [`map_habitat.py`](map_habitat.py) | Python | Draws the maps | 2 minutes |
-| f | [`map_uncertainty.R`](map_uncertainty.R) | R | Maps how sure the model is | 2 minutes |
+| f | [`map_uncertainty.R`](map_uncertainty.R) | R | Maps how sure the model is, four ways | 3 minutes |
 
 ```
 Rscript make_training_points.R
@@ -154,34 +154,49 @@ A habitat map is a prediction. A second map should say how far to trust
 it. Most published habitat maps leave that second map out, and the reader
 is left to assume the map is equally good everywhere.
 
-[`map_uncertainty.R`](map_uncertainty.R) makes the second map with a
-**bootstrap**:
+[`map_uncertainty.R`](map_uncertainty.R) makes the second map by asking one
+question four times: **if we had done one thing differently, how far would
+each cell move?**
 
-1. Re-draw the data: pick whole 10 km blocks at random, with replacement,
-   so some blocks are left out and some count twice.
-2. Refit the model on the re-drawn data and map it.
-3. Repeat 30 times.
-4. For every 1 km cell, measure how much its rank moves between the 30
-   maps.
+| | What we change | How |
+|---|---|---|
+| 1 | Re-draw the records, all 2,044 | A **bootstrap**: pick whole 10 km blocks at random, with replacement, refit the model and map it, 30 times |
+| 2 | Re-draw the records, 70 breeding-season places | The same, for the model built from far fewer points |
+| 3 | Change the method | Keep the records, swap the linear classifier for MaxEnt |
+| 4 | Change the records | Keep the method, swap all records for the breeding-season places |
 
-We call that last number the **spread of rank**. A spread of 0 means the
-cell sits in the same place in every map. About 0.29 is what you would get
-if the model knew nothing about the cell and ranked it at random.
+For every 1 km cell we measure how far its rank moves between the maps
+being compared. We call that the **spread of rank**. A spread of 0 means
+the cell sits in the same place in every map. About 0.29 is what you would
+get if the cell were ranked at random.
 
-![Uncertainty of the two habitat maps](figures/habitat_uncertainty.png)
+![Four maps of uncertainty](figures/habitat_uncertainty.png)
 
-*Dark: the cell keeps its place in every refit, so we are sure. Bright: its
-rank moves a lot, so we are not. Both panels use the same scale.*
+*Dark: the cell keeps its place, so we are sure. Bright: its rank moves a
+lot, so we are not. All four panels use the same scale.*
 
-| Records used | Presence points | AUC of the map | Median spread of rank | One cell in ten is above |
-|---|---|---|---|---|
-| All records | 2,044 | 0.86 | 0.03 | 0.06 |
-| Breeding-season places | 70 | 0.82 | 0.11 | 0.18 |
+| What we changed | Typical spread of rank | One cell in ten is above |
+|---|---|---|
+| 1. Re-draw the records, all 2,044 | 0.03 | 0.06 |
+| 2. Re-draw the records, 70 places | 0.11 | 0.18 |
+| 3. Change the method | 0.02 | 0.06 |
+| 4. Change the records | 0.06 | 0.18 |
 
-- **The test scores look alike. The uncertainty does not.** The two maps
-  score 0.86 and 0.82, yet a typical cell's rank moves about four times as
-  much in the map built from 70 places. Report only the score and the two
-  maps look almost equally trustworthy.
+- **Panel 1 is nearly black, and that is a real result.** With 2,044
+  records, drawing a different sample of them hardly moves the map. It
+  does not mean the map is right: see "steady is not the same as right"
+  below.
+- **The method hardly matters.** The linear classifier and MaxEnt give
+  almost the same map (their ranks correlate 0.98). The choice people
+  argue about most makes the least difference here.
+- **Which records you trust matters two to three times more.** Swapping
+  all records for breeding-season places moves a typical cell by 0.06, and
+  one cell in ten by 0.18 or more, mostly in the west, the south and along
+  the coast. No bootstrap of either model on its own shows you this.
+- **Few records, much doubt.** A typical cell moves about four times as
+  far in the map built from 70 places as in the map built from 2,044.
+- **The test scores hid all of this.** The two maps score 0.86 and 0.82.
+  Report only the score and they look almost equally trustworthy.
 - **With few records, the map is least sure where nobody looks.** In the
   70-place map the typical spread is 0.05 where there are 15 or more bird
   records nearby, and 0.12 where there are none.
@@ -193,9 +208,17 @@ rank moves a lot, so we are not. Both panels use the same scale.*
   to get. It does not measure bias. Step 4's spatial model is better at
   saying "I do not know" far from the data.
 
-The maps are saved as `results/boobook_uncertainty_1km_<set>.tif`. Each
-file has two layers: the spread of rank shown above, and the spread of the
-suitability score itself.
+So which uncertainty should you report? All that you can. They answer
+different questions, and the doubt that comes from choosing which records
+to trust is one that a single model can never show.
+
+The maps are saved in `results/`:
+
+| File | What it holds |
+|---|---|
+| `boobook_uncertainty_1km_<set>.tif` | Panels 1 and 2: the spread of rank, and the spread of the suitability score itself |
+| `boobook_disagreement_1km.tif` | Panels 3 and 4 |
+| `uncertainty_summary.csv` | The table above |
 
 A useful by-product: the script checks that the weights from step 3d,
 applied in R to the 1 km embeddings in `data/alphaearth_1km.tif`, give the

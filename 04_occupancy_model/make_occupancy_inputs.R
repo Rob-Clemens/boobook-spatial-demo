@@ -22,27 +22,23 @@
 #
 # Packages needed:  install.packages("terra")
 # Run it from this folder with:   Rscript make_occupancy_inputs.R
+# Inputs:   ../data/recorder_weeks_1km.csv           (included)
+#           outputs/night_survey_cell_weeks.csv      (from step 4a)
 # Outputs:  outputs/recorder_cell_weeks.csv
 #           outputs/occupancy_sites.csv
 
 library(terra)
 
 study <- rast("../data/study_area_1km.tif")
-# The recorder table is not public yet: see data/README.md.
-recorder_file <- "../data/private/recorder_weeks_exact.csv"
-if (!file.exists(recorder_file)) {
-  stop("Missing ", recorder_file, "\nThe recorder data are not public yet. ",
-       "See data/README.md. You can still read the results in this step's README.")
-}
+dir.create("outputs", showWarnings = FALSE)
 
 # ---- recorders ----------------------------------------------------------------
-rec <- read.csv(recorder_file)
-rec_xy <- crds(project(vect(rec, geom = c("lon", "lat"), crs = "EPSG:4326"), crs(study)))
-rec$cell <- cellFromXY(study, rec_xy)          # the 1 km cell holding each recorder
-# Give each recorder a neutral label and keep only its 1 km cell, so the
-# table we pass on does not carry exact positions.
-site_names <- sort(unique(rec$site_id))
-rec$site_key <- sprintf("rec_%03d", match(rec$site_id, site_names))
+# One row for every recorder and every week it ran. Each recorder has a
+# neutral label (rec_001, rec_002, ...) and is placed by the 1 km cell it
+# sat in, not by its exact position. That is all the model needs. Several
+# recorders can share a cell.
+rec <- read.csv("../data/recorder_weeks_1km.csv")
+site_names <- unique(rec$site_key)
 rec_weeks <- rec[, c("site_key", "cell", "iso_year", "iso_week", "effort_hours",
                      "boobook_detected")]
 write.csv(rec_weeks, "outputs/recorder_cell_weeks.csv", row.names = FALSE)
