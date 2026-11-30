@@ -28,10 +28,21 @@
 # is followed twice, once into each future, so the two futures start level.
 #
 # Packages needed:  none beyond R itself
-# Run it from this folder with:   Rscript run_population_model.R   (a few minutes)
+# Run it from this folder with:   Rscript 02_run_population_model.R   (a few minutes)
 # Input:    results/territories.csv
 # Outputs:  outputs/run_no_change.rds
 #           outputs/run_more_suburban_deaths.rds
+
+# Work in this script's folder, whether you started in the project folder
+# (as RStudio does when you open the .Rproj file), in this folder, or in
+# another step's folder.
+step_folder <- "06_population_model"
+if (dir.exists(step_folder)) setwd(step_folder) else
+  if (dir.exists(file.path("..", step_folder))) setwd(file.path("..", step_folder))
+if (basename(getwd()) != step_folder) {
+  stop("Start R in the project folder, or in RStudio choose\n",
+       "Session > Set Working Directory > To Source File Location.")
+}
 
 # ---- settings -----------------------------------------------------------------
 # ALL MADE UP (see the top of this file). They were chosen only so that the
@@ -170,4 +181,4 @@ for (future in names(futures)) {
               average[1, 3], average[11, 3], average[21, 3]))
 }
 cat(sprintf("Took %.0f seconds\n", as.numeric(difftime(Sys.time(), started, units = "secs"))))
-cat("Next:  Rscript choose_monitoring_sites.R\n")
+cat("Next:  Rscript 03_choose_monitoring_sites.R\n")

@@ -11,11 +11,22 @@
 # 5. Draws two pictures so you can see what you have.
 #
 # Packages needed:  none beyond R itself
-# Run it from this folder with:   Rscript clean_records.R
-#   (after download_ala_records.R)
+# Run it from this folder with:   Rscript 02_clean_records.R
+#   (after 01_download_ala_records.R)
 # Outputs:  outputs/boobook_presence_points.csv
 #           figures/boobook_records_map.png
 #           figures/boobook_records_by_year.png
+
+# Work in this script's folder, whether you started in the project folder
+# (as RStudio does when you open the .Rproj file), in this folder, or in
+# another step's folder.
+step_folder <- "01_occurrence_records"
+if (dir.exists(step_folder)) setwd(step_folder) else
+  if (dir.exists(file.path("..", step_folder))) setwd(file.path("..", step_folder))
+if (basename(getwd()) != step_folder) {
+  stop("Start R in the project folder, or in RStudio choose\n",
+       "Session > Set Working Directory > To Source File Location.")
+}
 
 # ---- settings -----------------------------------------------------------------
 max_points <- 3000      # upper limit on presence points

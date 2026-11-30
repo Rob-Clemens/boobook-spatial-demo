@@ -19,20 +19,50 @@ install.packages(c("httr", "jsonlite"))
 
 ## Run it
 
-Run each script from inside this folder. In RStudio, open the script and
-choose *Session > Set Working Directory > To Source File Location* first.
+In RStudio, open the project file, open a script and click *Source*. Or use
+`Rscript` from a terminal, started in this folder or in the project folder.
 
 ```
-Rscript download_ala_records.R      # about 2 minutes
-Rscript clean_records.R             # a few seconds
+Rscript 01_download_ala_records.R      # about 2 minutes
+Rscript 02_clean_records.R             # a few seconds
 ```
 
 ## What the two scripts do
 
 | Script | What it does | What it makes |
 |---|---|---|
-| [`download_ala_records.R`](download_ala_records.R) | Asks the Atlas of Living Australia for every Boobook record in the study area located to 500 m or better | `outputs/boobook_ala_raw.csv` |
-| [`clean_records.R`](clean_records.R) | Removes repeats, checks precision, caps the number of points, draws two pictures | `outputs/boobook_presence_points.csv` and two figures |
+| [`01_download_ala_records.R`](01_download_ala_records.R) | Asks the Atlas of Living Australia for every Boobook record in the study area located to 500 m or better | `outputs/boobook_ala_raw.csv` |
+| [`02_clean_records.R`](02_clean_records.R) | Removes repeats, checks precision, caps the number of points, draws two pictures | `outputs/boobook_presence_points.csv` and two figures |
+
+## The tables this step makes
+
+Both are in [`outputs/`](outputs), frozen as we downloaded them on
+29 November 2026, so the later steps run without this one. Running the
+scripts replaces them with today's records.
+
+**`boobook_presence_points.csv`**: one row per distinct place, 2,577 rows.
+
+| lon | lat | year | uncertainty_m | data_resource | licence | record_id |
+|---|---|---|---|---|---|---|
+| 153.33083 | -29.185 | 2001 | 100 | BirdLife Australia, Birdata | CC-BY-NC 3.0 (Int) | 9b878195-... |
+| 151.33666 | -29.18056 | 1999 | 100 | BirdLife Australia, Birdata | CC-BY-NC 3.0 (Int) | 930472f7-... |
+| 150.975179 | -29.169373 | 2022 | 5 | BirdLife Australia, Birdata | CC-BY-NC 3.0 (Int) | 54310a75-... |
+
+| Column | Meaning |
+|---|---|
+| `lon`, `lat` | Where the Boobook was recorded, in degrees |
+| `year` | The year of the record |
+| `uncertainty_m` | How precisely the place is known, in metres, as stated by the supplier |
+| `data_resource` | Who supplied the record to the Atlas |
+| `licence` | The licence that record is shared under |
+| `record_id` | The Atlas's identifier. See the record at `https://biocache.ala.org.au/occurrences/` followed by this identifier |
+
+**`boobook_ala_raw.csv`** is the download before cleaning: 4,737 records,
+with the date of each.
+
+These tables are not ours. Each row keeps the licence in its `licence`
+column, and many allow non-commercial use only. See
+[`../data/README.md`](../data/README.md).
 
 ## What you should get
 
@@ -60,8 +90,9 @@ Your numbers will be a little higher, because people add records every day.
 3. **Every record keeps its own licence.** The download prints a table of
    the licences. Most Boobook records here come from BirdLife Australia's
    Birdata, Queensland's WildNet and iNaturalist, and many are licensed for
-   non-commercial use only. That is why this repository gives you a script
-   to download the records yourself and does not include a copy of them.
+   non-commercial use only. That is why the frozen tables here carry the
+   supplier and licence of every row, and why they are not covered by the
+   licence on the code.
 
 ## Things to try
 

@@ -1,121 +1,121 @@
 "order_chosen","habitat","why","region","occupancy","how_unsure","cell_lon","cell_lat"
-1,"unlikely","most uncertain cell",1,0.49,0.336,150.4137,-25.4782
-2,"likely","most uncertain cell",2,0.49,0.335,153.2677,-25.1486
-3,"likely","most uncertain cell",5,0.54,0.331,153.2949,-28.0649
-4,"unlikely","most uncertain cell",1,0.45,0.33,150.5385,-25.2096
-5,"unlikely","most uncertain cell",2,0.53,0.33,153.168,-24.7784
-6,"unlikely","most uncertain cell",2,0.53,0.33,152.5034,-25.2292
-7,"likely","most uncertain cell",2,0.43,0.328,153.2084,-25.2931
-8,"unlikely","most uncertain cell",1,0.49,0.328,151.3855,-24.9323
-9,"unlikely","most uncertain cell",3,0.52,0.326,151.0473,-26.2553
-10,"unlikely","most uncertain cell",6,0.43,0.325,151.442,-28.1285
-11,"likely","most uncertain cell",2,0.51,0.325,153.0695,-25.5552
-12,"unlikely","most uncertain cell",1,0.51,0.324,150.686,-25.2751
-13,"unlikely","most uncertain cell",1,0.43,0.324,151.6185,-25.35
-14,"unlikely","most uncertain cell",3,0.49,0.324,151.5311,-25.9992
-15,"unlikely","most uncertain cell",2,0.51,0.324,153.0499,-26.3317
-16,"unlikely","most uncertain cell",2,0.63,0.324,152.9998,-26.0789
-17,"unlikely","most uncertain cell",2,0.32,0.323,153.2282,-25.2389
-18,"likely","most uncertain cell",2,0.48,0.323,153.2277,-24.9861
-19,"likely","most uncertain cell",2,0.5,0.323,153.0395,-25.1759
-20,"unlikely","most uncertain cell",4,0.54,0.323,153.1611,-27.0359
-21,"unlikely","most uncertain cell",2,0.54,0.323,152.4438,-25.2471
-22,"likely","most uncertain cell",4,0.51,0.322,153.0703,-26.9638
-23,"likely","most uncertain cell",5,0.44,0.322,153.3243,-27.6766
-24,"unlikely","most uncertain cell",1,0.46,0.322,150.5273,-25.2726
-25,"unlikely","most uncertain cell",1,0.5,0.322,150.5787,-25.1832
-26,"likely","most uncertain cell",4,0.41,0.322,151.9237,-26.7611
-27,"unlikely","most uncertain cell",2,0.64,0.322,153.0498,-26.0879
-28,"unlikely","most uncertain cell",2,0.56,0.322,153.1289,-25.2661
-29,"unlikely","most uncertain cell",2,0.54,0.322,152.8007,-25.5731
-30,"likely","most uncertain cell",5,0.51,0.322,153.0705,-27.2346
-31,"unlikely","most uncertain cell",1,0.49,0.321,150.4733,-25.4792
-32,"unlikely","most uncertain cell",2,0.56,0.321,152.9998,-25.8351
-33,"unlikely","most uncertain cell",1,0.5,0.321,150.9644,-24.6473
-34,"unlikely","most uncertain cell",3,0.49,0.321,151.4711,-25.9986
-35,"unlikely","most uncertain cell",1,0.48,0.321,150.4544,-25.4338
-36,"unlikely","most uncertain cell",2,0.5,0.321,152.9401,-25.51
-37,"unlikely","most uncertain cell",2,0.54,0.321,153.0891,-25.1849
-38,"likely","most uncertain cell",4,0.46,0.321,153.4233,-27.0354
-39,"likely","most uncertain cell",2,0.47,0.321,152.9002,-25.6454
-40,"unlikely","most uncertain cell",2,0.49,0.321,153.2076,-24.7784
-41,"unlikely","most uncertain cell",2,0.52,0.32,153.2474,-24.8957
-42,"likely","most uncertain cell",2,0.49,0.32,152.8804,-25.5009
-43,"unlikely","most uncertain cell",2,0.49,0.32,152.5928,-25.2024
-44,"likely","most uncertain cell",4,0.45,0.32,153.0402,-27.1534
-45,"likely","most uncertain cell",2,0.46,0.32,152.8207,-25.4918
-46,"likely","most uncertain cell",2,0.47,0.319,152.9302,-25.4378
-47,"likely","most uncertain cell",2,0.5,0.319,153.0298,-25.8803
-48,"likely","most uncertain cell",2,0.49,0.319,152.8604,-25.5551
-49,"likely","most uncertain cell",4,0.47,0.319,151.9131,-26.8151
-50,"likely","most uncertain cell",2,0.47,0.319,152.9401,-25.5552
-51,"likely","most uncertain cell",5,0.47,0.319,153.3444,-27.6314
-52,"likely","most uncertain cell",5,0.4,0.319,153.4158,-27.7396
-53,"likely","most uncertain cell",5,0.42,0.318,153.4536,-27.0624
-54,"likely","most uncertain cell",5,0.43,0.318,153.1617,-27.397
-55,"likely","most uncertain cell",2,0.42,0.317,153.1796,-25.9434
-56,"likely","most uncertain cell",4,0.51,0.317,152.566,-27.0985
-57,"likely","most uncertain cell",5,0.52,0.317,153.4337,-27.1347
-58,"likely","most uncertain cell",2,0.49,0.317,153.0697,-25.817
-59,"likely","most uncertain cell",5,0.5,0.316,153.3853,-27.7126
-60,"likely","most uncertain cell",2,0.41,0.316,152.9003,-25.5642
-61,"unlikely","gap filler",1,0.49,0.319,150.8839,-25.3142
-62,"unlikely","gap filler",1,0.44,0.308,151.5968,-25.5033
-63,"unlikely","gap filler",1,0.57,0.306,150.5718,-25.526
-64,"unlikely","gap filler",1,0.53,0.304,151.3666,-25.6093
-65,"unlikely","gap filler",3,0.46,0.313,151.3131,-25.8705
-66,"unlikely","gap filler",3,0.64,0.291,151.4842,-25.755
-67,"unlikely","gap filler",1,0.45,0.311,151.5381,-25.4215
-68,"unlikely","gap filler",1,0.56,0.301,151.0114,-25.4153
-69,"unlikely","gap filler",1,0.62,0.296,151.076,-25.7231
-70,"unlikely","gap filler",1,0.56,0.305,151.3336,-25.1123
-71,"unlikely","gap filler",3,0.48,0.311,151.545,-25.6743
-72,"unlikely","gap filler",3,0.55,0.304,151.7658,-25.5229
-73,"unlikely","gap filler",6,0.49,0.31,151.7462,-28.231
-74,"unlikely","gap filler",1,0.52,0.308,151.2478,-25.5627
-75,"unlikely","gap filler",1,0.51,0.308,151.7268,-25.4413
-76,"unlikely","gap filler",3,0.47,0.309,151.3948,-26.4672
-77,"unlikely","gap filler",1,0.53,0.309,150.9589,-25.5771
-78,"unlikely","gap filler",1,0.5,0.307,151.1664,-25.0201
-79,"unlikely","gap filler",1,0.54,0.304,150.6139,-25.4094
-80,"unlikely","gap filler",1,0.5,0.31,151.2361,-25.68
-81,"unlikely","gap filler",1,0.53,0.307,151.2333,-25.1924
-82,"unlikely","gap filler",6,0.51,0.306,151.8885,-28.2683
-83,"unlikely","gap filler",1,0.49,0.311,151.0781,-25.5967
-84,"unlikely","gap filler",1,0.52,0.306,151.0626,-25.3167
-85,"unlikely","gap filler",6,0.44,0.305,151.6077,-28.6899
-86,"unlikely","gap filler",1,0.45,0.315,150.7737,-25.3667
-87,"unlikely","gap filler",6,0.48,0.307,151.4414,-28.8596
-88,"unlikely","gap filler",6,0.49,0.306,151.5435,-28.1477
-89,"unlikely","gap filler",6,0.47,0.308,151.5248,-28.7612
-90,"unlikely","gap filler",1,0.45,0.304,151.0054,-25.1715
-91,"likely","gap filler",1,0.49,0.306,151.1651,-25.1103
-92,"likely","gap filler",6,0.52,0.303,151.7909,-28.7819
-93,"likely","gap filler",1,0.57,0.3,151.3883,-25.4741
-94,"likely","gap filler",3,0.64,0.282,150.8318,-25.9994
-95,"likely","gap filler",4,0.64,0.28,152.0458,-26.5904
-96,"likely","gap filler",1,0.6,0.298,151.4969,-25.5384
-97,"likely","gap filler",3,0.63,0.29,151.8167,-26.4081
-98,"likely","gap filler",3,0.67,0.286,151.1136,-25.868
-99,"likely","gap filler",6,0.56,0.3,152.1564,-27.9001
-100,"likely","gap filler",3,0.67,0.284,151.1808,-26.0404
-101,"likely","gap filler",6,0.58,0.294,151.9179,-28.3859
-102,"likely","gap filler",3,0.64,0.295,151.8619,-25.8758
-103,"likely","gap filler",4,0.71,0.263,152.3744,-27.0888
-104,"likely","gap filler",4,0.61,0.292,151.9193,-27.2214
-105,"likely","gap filler",3,0.62,0.292,151.905,-25.533
-106,"likely","gap filler",3,0.55,0.304,151.9208,-25.9936
-107,"likely","gap filler",3,0.55,0.302,152.1097,-26.1123
-108,"likely","gap filler",5,0.61,0.292,152.7249,-28.11
-109,"likely","gap filler",6,0.57,0.302,151.8745,-28.6292
-110,"likely","gap filler",3,0.61,0.296,151.8054,-26.5254
-111,"likely","gap filler",2,0.57,0.303,152.202,-25.7697
-112,"likely","gap filler",6,0.62,0.287,151.8837,-28.7286
-113,"likely","gap filler",4,0.75,0.255,152.5566,-26.945
-114,"likely","gap filler",4,0.63,0.286,152.092,-27.0872
-115,"likely","gap filler",6,0.62,0.29,151.773,-28.5561
-116,"likely","gap filler",1,0.64,0.287,151.4326,-25.1224
-117,"likely","gap filler",1,0.57,0.303,151.7583,-25.279
-118,"likely","gap filler",6,0.54,0.298,151.9762,-28.6932
-119,"likely","gap filler",6,0.67,0.277,152.2463,-28.1263
-120,"likely","gap filler",3,0.59,0.293,151.6681,-26.2533
+1,"unlikely","most uncertain cell",2,0.37,0.312,153.2282,-25.2389
+2,"likely","most uncertain cell",2,0.53,0.31,153.2677,-25.1486
+3,"likely","most uncertain cell",2,0.48,0.308,153.2084,-25.2931
+4,"unlikely","most uncertain cell",1,0.52,0.306,150.5385,-25.2096
+5,"unlikely","most uncertain cell",2,0.37,0.305,153.149,-25.4196
+6,"unlikely","most uncertain cell",6,0.5,0.305,151.4418,-28.1376
+7,"unlikely","most uncertain cell",1,0.56,0.303,150.4038,-25.478
+8,"unlikely","most uncertain cell",1,0.5,0.3,151.6185,-25.35
+9,"unlikely","most uncertain cell",1,0.57,0.299,151.3855,-24.9323
+10,"unlikely","most uncertain cell",2,0.38,0.298,153.2569,-24.7422
+11,"likely","most uncertain cell",2,0.49,0.297,153.2277,-24.9861
+12,"unlikely","most uncertain cell",2,0.49,0.296,153.2076,-24.8235
+13,"unlikely","most uncertain cell",2,0.36,0.296,153.2572,-24.8686
+14,"unlikely","most uncertain cell",1,0.5,0.296,151.3332,-25.1394
+15,"unlikely","most uncertain cell",2,0.55,0.295,153.1779,-24.7784
+16,"unlikely","most uncertain cell",1,0.5,0.294,150.9336,-25.3149
+17,"unlikely","most uncertain cell",1,0.45,0.294,151.0011,-25.4332
+18,"likely","most uncertain cell",2,0.52,0.294,153.0395,-25.1759
+19,"likely","most uncertain cell",2,0.58,0.294,153.0695,-25.5552
+20,"unlikely","most uncertain cell",1,0.51,0.294,150.537,-25.2817
+21,"likely","most uncertain cell",5,0.53,0.293,153.2949,-28.0649
+22,"unlikely","most uncertain cell",2,0.59,0.293,152.5034,-25.2292
+23,"unlikely","most uncertain cell",1,0.56,0.292,150.6761,-25.275
+24,"unlikely","most uncertain cell",3,0.53,0.292,151.6345,-25.6933
+25,"unlikely","most uncertain cell",1,0.48,0.292,151.2552,-25.0482
+26,"unlikely","most uncertain cell",5,0.52,0.291,152.423,-27.4591
+27,"unlikely","most uncertain cell",3,0.56,0.291,151.4611,-25.9985
+28,"likely","most uncertain cell",2,0.45,0.291,152.9002,-25.6545
+29,"unlikely","most uncertain cell",1,0.52,0.291,151.365,-24.9863
+30,"unlikely","most uncertain cell",1,0.53,0.29,150.4544,-25.4338
+31,"unlikely","most uncertain cell",1,0.56,0.29,150.5789,-25.1741
+32,"unlikely","most uncertain cell",3,0.53,0.29,150.7223,-25.9797
+33,"unlikely","most uncertain cell",2,0.62,0.29,153.1289,-25.2752
+34,"likely","most uncertain cell",2,0.46,0.29,152.9003,-25.5642
+35,"unlikely","most uncertain cell",2,0.55,0.289,153.0499,-26.3317
+36,"unlikely","most uncertain cell",1,0.52,0.289,151.3252,-25.0039
+37,"unlikely","most uncertain cell",1,0.47,0.289,150.472,-25.5424
+38,"unlikely","most uncertain cell",4,0.48,0.289,152.5665,-26.9721
+39,"likely","most uncertain cell",2,0.52,0.289,153.1887,-25.3654
+40,"likely","most uncertain cell",2,0.4,0.289,153.1796,-25.9434
+41,"likely","most uncertain cell",2,0.53,0.288,152.5433,-25.1932
+42,"likely","most uncertain cell",2,0.49,0.288,152.5226,-25.4009
+43,"likely","most uncertain cell",5,0.51,0.287,153.5161,-27.4865
+44,"likely","most uncertain cell",2,0.48,0.287,152.9401,-25.5732
+45,"likely","most uncertain cell",5,0.46,0.287,153.4536,-27.0624
+46,"likely","most uncertain cell",4,0.43,0.286,153.0703,-26.9638
+47,"likely","most uncertain cell",5,0.46,0.286,153.4057,-27.7486
+48,"likely","most uncertain cell",2,0.55,0.286,153.327,-25.0762
+49,"likely","most uncertain cell",2,0.48,0.286,153.0697,-25.817
+50,"likely","most uncertain cell",4,0.44,0.286,153.4233,-27.0354
+51,"likely","most uncertain cell",2,0.54,0.286,152.9898,-25.7177
+52,"likely","most uncertain cell",2,0.55,0.285,152.8604,-25.5551
+53,"likely","most uncertain cell",2,0.56,0.285,153.2678,-25.2027
+54,"likely","most uncertain cell",2,0.57,0.284,153.0796,-25.7177
+55,"likely","most uncertain cell",5,0.46,0.284,153.4761,-27.5949
+56,"likely","most uncertain cell",2,0.45,0.284,152.7909,-25.5008
+57,"likely","most uncertain cell",2,0.48,0.284,152.583,-25.1843
+58,"likely","most uncertain cell",2,0.53,0.284,153.1089,-25.1307
+59,"likely","most uncertain cell",5,0.53,0.283,153.4053,-27.6493
+60,"likely","most uncertain cell",2,0.55,0.283,153.0495,-25.3384
+61,"unlikely","gap filler",4,0.45,0.278,152.4963,-26.8997
+62,"unlikely","gap filler",4,0.46,0.275,152.3955,-26.9173
+63,"unlikely","gap filler",4,0.5,0.28,152.3047,-26.953
+64,"unlikely","gap filler",3,0.47,0.278,151.4131,-25.8535
+65,"unlikely","gap filler",1,0.49,0.275,150.5919,-25.5173
+66,"unlikely","gap filler",1,0.48,0.273,150.5742,-25.4087
+67,"unlikely","gap filler",3,0.47,0.274,151.3981,-26.2235
+68,"unlikely","gap filler",1,0.53,0.278,150.824,-25.3314
+69,"unlikely","gap filler",3,0.49,0.279,151.5613,-25.9815
+70,"unlikely","gap filler",3,0.48,0.278,151.3468,-26.3132
+71,"unlikely","gap filler",3,0.47,0.28,151.5141,-26.5497
+72,"unlikely","gap filler",4,0.56,0.274,152.435,-27.071
+73,"unlikely","gap filler",6,0.46,0.28,151.7863,-28.2855
+74,"unlikely","gap filler",1,0.5,0.277,151.8075,-25.3246
+75,"unlikely","gap filler",1,0.43,0.275,150.9886,-25.5865
+76,"unlikely","gap filler",3,0.53,0.275,151.2983,-26.2043
+77,"unlikely","gap filler",4,0.47,0.276,152.1523,-27.1237
+78,"unlikely","gap filler",3,0.45,0.272,151.6222,-26.7404
+79,"unlikely","gap filler",1,0.5,0.277,151.3221,-25.2296
+80,"unlikely","gap filler",4,0.46,0.278,151.7217,-26.8316
+81,"unlikely","gap filler",2,0.47,0.276,152.2223,-25.7156
+82,"unlikely","gap filler",3,0.46,0.278,151.4233,-26.5849
+83,"unlikely","gap filler",1,0.42,0.275,151.0884,-25.5698
+84,"unlikely","gap filler",3,0.49,0.279,151.5777,-26.2705
+85,"unlikely","gap filler",3,0.47,0.277,151.45,-26.0886
+86,"unlikely","gap filler",3,0.49,0.279,151.2722,-25.9422
+87,"unlikely","gap filler",4,0.51,0.277,152.1956,-26.6997
+88,"unlikely","gap filler",1,0.43,0.27,151.2209,-25.3638
+89,"unlikely","gap filler",4,0.5,0.281,152.1064,-26.5366
+90,"unlikely","gap filler",3,0.46,0.278,151.6849,-26.5334
+91,"likely","gap filler",1,0.55,0.276,151.7373,-25.3962
+92,"likely","gap filler",1,0.53,0.276,151.2872,-25.5903
+93,"likely","gap filler",4,0.59,0.266,151.9193,-27.2214
+94,"likely","gap filler",1,0.61,0.267,151.466,-25.6194
+95,"likely","gap filler",1,0.61,0.265,151.1651,-25.1103
+96,"likely","gap filler",1,0.57,0.271,151.4871,-25.5293
+97,"likely","gap filler",4,0.6,0.264,152.0038,-26.7978
+98,"likely","gap filler",1,0.69,0.245,151.1214,-25.3716
+99,"likely","gap filler",6,0.6,0.265,151.9173,-28.44
+100,"likely","gap filler",3,0.58,0.27,151.5657,-25.6113
+101,"likely","gap filler",4,0.6,0.262,152.3961,-26.809
+102,"likely","gap filler",3,0.59,0.265,151.8054,-26.5254
+103,"likely","gap filler",4,0.6,0.27,151.8298,-27.0853
+104,"likely","gap filler",3,0.57,0.268,151.8167,-26.4081
+105,"likely","gap filler",4,0.61,0.265,152.2753,-26.8175
+106,"likely","gap filler",4,0.56,0.27,151.8616,-26.9321
+107,"likely","gap filler",1,0.65,0.258,151.3883,-25.4741
+108,"likely","gap filler",3,0.69,0.24,151.5991,-26.1624
+109,"likely","gap filler",4,0.62,0.269,151.9351,-26.6167
+110,"likely","gap filler",4,0.65,0.257,151.8237,-26.6971
+111,"likely","gap filler",4,0.62,0.264,151.9728,-26.8878
+112,"likely","gap filler",5,0.64,0.261,152.7249,-28.11
+113,"likely","gap filler",3,0.66,0.254,152.1097,-26.1123
+114,"likely","gap filler",6,0.67,0.252,151.8552,-28.5207
+115,"likely","gap filler",4,0.65,0.251,152.1127,-27.0242
+116,"likely","gap filler",3,0.72,0.24,151.8819,-25.876
+117,"likely","gap filler",3,0.69,0.247,151.7699,-26.0917
+118,"likely","gap filler",3,0.64,0.256,151.9165,-26.454
+119,"likely","gap filler",4,0.65,0.253,151.8427,-26.8146
+120,"likely","gap filler",1,0.67,0.251,151.1192,-24.866

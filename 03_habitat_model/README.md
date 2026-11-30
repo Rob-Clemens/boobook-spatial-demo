@@ -12,10 +12,8 @@ Two questions are answered along the way:
 
 ## What to install
 
-This step is written in R, apart from the two scripts that talk to Google
-Earth Engine.
-
-**R** (version 4.2 or newer), with these packages:
+**R** (version 4.2 or newer), with these packages. Nothing else: no Python
+and no accounts.
 
 ```r
 install.packages(c("terra", "glmnet", "maxnet", "jsonlite", "httr"))
@@ -26,47 +24,78 @@ install.packages(c("terra", "glmnet", "maxnet", "jsonlite", "httr"))
 | `terra` | Reading maps and converting coordinates |
 | `glmnet` | The linear classifier (penalised regression) |
 | `maxnet` | MaxEnt |
-| `httr`, `jsonlite` | Downloading from the Atlas of Living Australia; saving the fitted model |
-
-**Python**, only for the two Earth Engine scripts (see
-[step 2](../02_alphaearth) for the account you need):
-
-```
-pip install earthengine-api pandas numpy rasterio matplotlib
-```
-
-> **Why is some of this in Python?** Google Earth Engine has official tools
-> for Python and JavaScript only. Everything that does not need Earth
-> Engine is in R.
+| `httr`, `jsonlite` | Downloading from the Atlas of Living Australia; saving and reading the fitted model |
 
 ## Run it
 
-Run each script from inside this folder. In RStudio, open the script and
-choose *Session > Set Working Directory > To Source File Location* first.
+The scripts are numbered in the order they run. Every table they need is
+included, so you can also start at any one of them.
 
-| Order | Script | Language | What it does | Time |
-|---|---|---|---|---|
-| a | [`make_training_points.R`](make_training_points.R) | R | Presence points from step 1, plus 3,000 random background points | seconds |
-| | `../02_alphaearth/python/03_sample_embeddings_at_points.py` | Python | Looks up the embeddings at all those points | 25 minutes |
-| b | [`make_effort_layer.R`](make_effort_layer.R) | R | Maps where people look for birds | 1 minute |
-| c | [`select_breeding_places.R`](select_breeding_places.R) | R | Picks out breeding-season places | seconds |
-| d | [`fit_habitat_models.R`](fit_habitat_models.R) | R | Fits and tests the models | 10 minutes |
-| e | [`map_habitat.py`](map_habitat.py) | Python | Draws the maps | 2 minutes |
-| f | [`map_uncertainty.R`](map_uncertainty.R) | R | Maps how sure the model is, four ways | 3 minutes |
+| Script | What it does | Time |
+|---|---|---|
+| [`01_make_training_points.R`](01_make_training_points.R) | Presence points from step 1, plus 3,000 random background points | seconds |
+| [`01b_optional_sample_embeddings_1km.R`](01b_optional_sample_embeddings_1km.R) | Optional: looks up 1 km embeddings at your own points, with no account (see "10 m or 1 km?" below) | seconds |
+| [`02_make_effort_layer.R`](02_make_effort_layer.R) | Maps where people look for birds | 1 minute |
+| [`03_select_breeding_places.R`](03_select_breeding_places.R) | Picks out breeding-season places | seconds |
+| [`04_fit_habitat_models.R`](04_fit_habitat_models.R) | Fits and tests the models | 10 minutes |
+| [`05_map_habitat.R`](05_map_habitat.R) | Draws the 1 km maps and a 10 m close-up | 1 to 10 minutes the first time, seconds after that |
+| [`06_map_uncertainty.R`](06_map_uncertainty.R) | Maps how sure the model is, four ways | 3 minutes |
 
 ```
-Rscript make_training_points.R
-python ../02_alphaearth/python/03_sample_embeddings_at_points.py outputs/training_points.csv outputs/training_table.csv
-Rscript make_effort_layer.R
-Rscript select_breeding_places.R
-Rscript fit_habitat_models.R
-python map_habitat.py
-Rscript map_uncertainty.R
+Rscript 01_make_training_points.R
+Rscript 02_make_effort_layer.R
+Rscript 03_select_breeding_places.R
+Rscript 04_fit_habitat_models.R
+Rscript 05_map_habitat.R
+Rscript 06_map_uncertainty.R
 ```
 
-No Earth Engine account? You can still read the scripts, and the finished
-1 km maps, with their uncertainty maps, are in [`results/`](results) for
-use in step 4.
+Between scripts 01 and 04 the points need their satellite embeddings. We
+looked those up at 10 m with Google Earth Engine
+(`../02_alphaearth/python/03_sample_embeddings_at_points.py`, 25 minutes)
+and the result is included as `outputs/training_table.csv`, so you do not
+have to.
+
+## The tables this step uses
+
+All are in [`outputs/`](outputs), frozen as we used them.
+
+**`training_table.csv`**: one row per point, 5,044 rows. This is what the
+models are fitted to.
+
+| lon | lat | pa | record_id | data_resource | licence | latest_A00 | ... | mean_A63 |
+|---|---|---|---|---|---|---|---|---|
+| 151.57305 | -28.93778 | 1 | 927acb0e-... | BirdLife Australia, Birdata | CC-BY-NC 3.0 (Int) | 0.0416 | ... | ... |
+| 151.57222 | -28.93056 | 1 | 927bc9bf-... | BirdLife Australia, Birdata | CC-BY-NC 3.0 (Int) | 0.0670 | ... | ... |
+| 153.02456 | -25.35191 | 0 | | | | -0.0630 | ... | ... |
+
+| Column | Meaning |
+|---|---|
+| `lon`, `lat` | Where the point is, in degrees |
+| `pa` | 1 = a Boobook was recorded here (presence), 0 = a random background point |
+| `record_id`, `data_resource`, `licence` | For presence points: the Atlas record, who supplied it, and its licence. Blank for background points |
+| `latest_A00` to `latest_A63` | The 64 AlphaEarth numbers for the 10 m pixel under the point, for 2024 |
+| `mean_A00` to `mean_A63` | The same, averaged over 2017 to 2024 |
+
+**`training_points.csv`** is the same table before the embeddings are
+added. **`breeding_places.csv`** lists the 83 breeding-season places: `lon`,
+`lat`, the most weeks with a record in one season, the number of seasons
+that reached three weeks, the number of records, and the main supplier.
+
+### 10 m or 1 km?
+
+Each training point above carries the embedding of the **10 m** pixel it
+falls in. Getting those needs Google Earth Engine. If you change the
+points, for another species say, you can skip that:
+`01b_optional_sample_embeddings_1km.R` gives each point the embedding of
+the **1 km** cell it falls in, from `data/alphaearth_1km.tif`, in two
+seconds.
+
+It costs some accuracy. Fitted to 1 km values, the linear classifier's map
+scores 0.83 for all records, against 0.86 with 10 m values. Two points
+300 m apart get the same numbers at 1 km, so the model cannot see what
+makes one of them different. For a species tied to fine detail, such as
+the Powerful Owl and its nest trees, use 10 m.
 
 ## The ideas
 
@@ -148,13 +177,30 @@ constant.
 
 The two maps agree broadly (correlation 0.82 at 1 km) but not in detail.
 
+**How the maps are drawn.** A linear model is a weighted sum, so wherever
+we have the 128 embedding numbers we can work out the suitability.
+
+- The **1 km maps** use the embeddings bundled in
+  `data/alphaearth_1km.tif`. No internet is needed.
+- The **10 m close-up** of Mount Coot-tha Forest reads a small window of
+  the original 10 m embeddings straight from the open copy of the dataset
+  on [Source Cooperative](https://source.coop/tge-labs/aef). No account is
+  needed. The first run downloads a few hundred megabytes and keeps a
+  copy.
+
+We checked both against the same maps made in Google Earth Engine. The
+1 km maps agree to within 0.0002 and the 10 m close-ups agree exactly.
+
+The close-up is the link to the talk. The Powerful Owl nest map there is a
+10 m map of the whole region, made the same way.
+
 ## How sure is the map?
 
 A habitat map is a prediction. A second map should say how far to trust
 it. Most published habitat maps leave that second map out, and the reader
 is left to assume the map is equally good everywhere.
 
-[`map_uncertainty.R`](map_uncertainty.R) makes the second map by asking one
+[`06_map_uncertainty.R`](06_map_uncertainty.R) makes the second map by asking one
 question four times: **if we had done one thing differently, how far would
 each cell move?**
 
@@ -220,11 +266,6 @@ The maps are saved in `results/`:
 | `boobook_disagreement_1km.tif` | Panels 3 and 4 |
 | `uncertainty_summary.csv` | The table above |
 
-A useful by-product: the script checks that the weights from step 3d,
-applied in R to the 1 km embeddings in `data/alphaearth_1km.tif`, give the
-same 1 km map that Earth Engine drew (correlation 1.000). So once you have
-a fitted model, you need Earth Engine only for the 10 m close-up.
-
 ## Read the results with care
 
 - **The maps show rank, not probability.** A strongly penalised model keeps
@@ -253,12 +294,12 @@ a fitted model, you need Earth Engine only for the 10 m close-up.
 
 ## Things to try
 
-- Change `min_weeks` in `select_breeding_places.R` to 2 or 4. How do the
+- Change `min_weeks` in `03_select_breeding_places.R` to 2 or 4. How do the
   number of places and the score change?
-- In `map_uncertainty.R`, set `block_degrees` to 0.01, so the bootstrap
+- In `06_map_uncertainty.R`, set `block_degrees` to 0.01, so the bootstrap
   re-draws small blocks. Does the map look more certain or less? Which
   answer do you believe, and why?
-- Change `block_degrees` in `fit_habitat_models.R` to 0.01 (about 1 km).
+- Change `block_degrees` in `04_fit_habitat_models.R` to 0.01 (about 1 km).
   What happens to the scores? If they go up, why is that not good news?
 - Look at the `with_effort_auc_mean` column in
   `results/model_comparison.csv`. For the breeding-season places MaxEnt

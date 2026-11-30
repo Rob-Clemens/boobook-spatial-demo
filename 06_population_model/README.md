@@ -21,13 +21,13 @@ itself uses nothing beyond R.
 
 ## Run it
 
-You need the maps from steps 3 and 4, which are included. Run each script
-from inside this folder.
+You need the maps from steps 3 and 4, which are included. Run the scripts in RStudio (open the project file, open a script, click
+*Source*) or with `Rscript` from a terminal.
 
 ```
-Rscript make_territories.R Bs       # seconds
-Rscript run_population_model.R      # about 3 minutes
-Rscript choose_monitoring_sites.R   # seconds
+Rscript 01_make_territories.R Bs       # seconds
+Rscript 02_run_population_model.R      # about 3 minutes
+Rscript 03_choose_monitoring_sites.R   # seconds
 ```
 
 `Bs` says which occupancy map from step 4 to use (the spatial version).
@@ -42,11 +42,24 @@ signs of trouble appear first, and where.
 
 | Script | What it does |
 |---|---|
-| [`make_territories.R`](make_territories.R) | Lays out 699 territories around Brisbane, closer together in better habitat |
-| [`run_population_model.R`](run_population_model.R) | Follows every territory for 25 years, 100 times, into two futures |
-| [`choose_monitoring_sites.R`](choose_monitoring_sites.R) | Reads the results and chooses where to watch |
+| [`01_make_territories.R`](01_make_territories.R) | Lays out 688 territories around Brisbane, closer together in better habitat |
+| [`02_run_population_model.R`](02_run_population_model.R) | Follows every territory for 25 years, 100 times, into two futures |
+| [`03_choose_monitoring_sites.R`](03_choose_monitoring_sites.R) | Reads the results and chooses where to watch |
 
 ![Territories](figures/territories.png)
+
+The territories are saved as `results/territories.csv`, one row each:
+
+| Column | Meaning |
+|---|---|
+| `x`, `y` | The centre of the territory in whole metres, in the map projection UTM zone 56 south (EPSG:32756) |
+| `lon`, `lat` | The same centre in degrees, for Google Earth or a GIS |
+| `area_km2` | The land the territory claims |
+| `habitat` | The habitat index at its centre |
+| `people_per_km2`, `suburban` | People nearby, and the same as an index from 0 (bush) to 1 (fully suburban) |
+
+`results/monitoring_sites.csv` lists the chosen sites with the same
+coordinate columns.
 
 ## How the model works
 
@@ -79,16 +92,16 @@ any difference between them is caused by the extra deaths.
 
 | What you could count | After 10 years | After 20 years | 20% down in year |
 |---|---|---|---|
-| Floaters | 28% left | 17% left | 2 |
-| Territories with a pair | 87% left | 74% left | 15 |
-| Territories with any owl | 95% left | 85% left | Not within 25 years |
+| Floaters | 29% left | 18% left | 2 |
+| Territories with a pair | 88% left | 75% left | 16 |
+| Territories with any owl | 96% left | 86% left | Not within 25 years |
 
 **The lesson: presence is the last sign to move.** When a territory holder
 dies, a floater takes its place, so the territory still has an owl. The
 pool of floaters drains first, then pairs break up, and only much later do
 territories fall empty. A survey that only asks "is there an owl here?"
 would still not see a 20% drop after 25 years. A survey that can tell a
-pair from a single bird would see it in year 15.
+pair from a single bird would see it in year 16.
 
 ## Where to watch
 
@@ -104,7 +117,7 @@ kinds of site:
 ![Monitoring sites](figures/monitoring_sites.png)
 
 At the early-warning sites, pairs are 20% down by **year 4**.
-Across the whole region that takes until **year 15**.
+Across the whole region that takes until **year 16**.
 
 ### A fair check
 
@@ -127,7 +140,7 @@ would flatter the choice, because some sites look bad by chance.
 
 ## Things to try
 
-- In `run_population_model.R`, set `floater_survival` to 0.7. With fewer
+- In `02_run_population_model.R`, set `floater_survival` to 0.7. With fewer
   floaters in reserve, how much sooner do pairs decline?
 - Set `search_radius_km` to 3, then 15.
 - Change `young_per_pair` so that pairs raise more young. Does the decline

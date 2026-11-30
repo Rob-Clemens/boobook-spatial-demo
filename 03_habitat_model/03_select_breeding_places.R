@@ -18,7 +18,7 @@
 # 3. Keeps places that reach three weeks in at least one season.
 #
 # Packages needed:  install.packages("terra")
-# Run it from this folder with:   Rscript select_breeding_places.R
+# Run it from this folder with:   Rscript 03_select_breeding_places.R
 # Input:    ../01_occurrence_records/outputs/boobook_ala_raw.csv
 # Output:   outputs/breeding_places.csv
 #
@@ -28,6 +28,16 @@
 #   survey sites are over-represented.
 
 library(terra)
+# Work in this script's folder, whether you started in the project folder
+# (as RStudio does when you open the .Rproj file), in this folder, or in
+# another step's folder.
+step_folder <- "03_habitat_model"
+if (dir.exists(step_folder)) setwd(step_folder) else
+  if (dir.exists(file.path("..", step_folder))) setwd(file.path("..", step_folder))
+if (basename(getwd()) != step_folder) {
+  stop("Start R in the project folder, or in RStudio choose\n",
+       "Session > Set Working Directory > To Source File Location.")
+}
 
 # ---- settings -----------------------------------------------------------------
 breeding_months <- c(8, 9, 10, 11, 12, 1)    # August to January

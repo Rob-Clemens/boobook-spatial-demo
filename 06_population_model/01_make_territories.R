@@ -21,12 +21,22 @@
 # whole study area.
 #
 # Packages needed:  install.packages("terra")
-# Run it from this folder with:   Rscript make_territories.R Bs
+# Run it from this folder with:   Rscript 01_make_territories.R Bs
 #   (Bs or B = which occupancy model from step 4 to use)
 # Outputs:  results/territories.csv
 #           figures/territories.png
 
 library(terra)
+# Work in this script's folder, whether you started in the project folder
+# (as RStudio does when you open the .Rproj file), in this folder, or in
+# another step's folder.
+step_folder <- "06_population_model"
+if (dir.exists(step_folder)) setwd(step_folder) else
+  if (dir.exists(file.path("..", step_folder))) setwd(file.path("..", step_folder))
+if (basename(getwd()) != step_folder) {
+  stop("Start R in the project folder, or in RStudio choose\n",
+       "Session > Set Working Directory > To Source File Location.")
+}
 
 # ---- settings -----------------------------------------------------------------
 arguments <- commandArgs(trailingOnly = TRUE)
@@ -121,7 +131,8 @@ repeat {
     box <- unclaimed[rr, cc]; box[inside] <- 0; unclaimed[rr, cc] <- box
     box <- candidates[rr, cc]; box[inside] <- 0; candidates[rr, cc] <- box
     territories[[length(territories) + 1]] <- data.frame(
-      x = xFromCol(index, c0), y = yFromRow(index, r0),      # centre, in metres
+      # centre of the territory, in whole metres (UTM zone 56 south, EPSG:32756)
+      x = round(xFromCol(index, c0)), y = round(yFromRow(index, r0)),
       area_km2 = round(pi * radius^2, 1),
       habitat = round(index_m[r0, c0], 3),
       people_per_km2 = round(people_m[r0, c0]))
@@ -132,6 +143,10 @@ repeat {
 territories <- do.call(rbind, territories)
 # How suburban is each territory? 0 = bush, 1 = fully suburban.
 territories$suburban <- round(pmin(territories$people_per_km2 / people_for_fully_suburban, 1), 3)
+# the same centres in degrees, handy for Google Earth or a GIS
+in_degrees <- crds(project(vect(territories, geom = c("x", "y"), crs = crs(index)), "EPSG:4326"))
+territories$lon <- round(in_degrees[, 1], 5)
+territories$lat <- round(in_degrees[, 2], 5)
 write.csv(territories, "results/territories.csv", row.names = FALSE)
 cat(sprintf("Placed %d territories; median area %.1f km2\n", nrow(territories),
             median(territories$area_km2)))

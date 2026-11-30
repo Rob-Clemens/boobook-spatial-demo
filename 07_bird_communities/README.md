@@ -29,23 +29,43 @@ install.packages(c("httr", "jsonlite", "terra", "glmnet"))
 
 ## Run it
 
-Run each script from inside this folder.
+Run the scripts in RStudio (open the project file, open a script, click
+*Source*) or with `Rscript` from a terminal.
 
-| Order | Script | What it does | Time |
-|---|---|---|---|
-| a | [`download_species_counts.R`](download_species_counts.R) | Counts the records of 16 species in every 1 km cell | 3 minutes |
-| b | [`fit_species_models.R`](fit_species_models.R) | A habitat model for each species, with a map of how sure it is | 20 minutes |
-| c | [`choose_sensor_sites.R`](choose_sensor_sites.R) | The optimisation problem: where the 100 recorders go | under a minute |
-| optional | [`make_threat_layers.R`](make_threat_layers.R) | Rebuilds the three threat layers from public map services | 5 minutes |
+| Script | What it does | Time |
+|---|---|---|
+| [`00_optional_make_threat_layers.R`](00_optional_make_threat_layers.R) | Optional: rebuilds the three threat layers from public map services | 5 minutes |
+| [`01_download_species_counts.R`](01_download_species_counts.R) | Counts the records of 16 species in every 1 km cell | 3 minutes |
+| [`02_fit_species_models.R`](02_fit_species_models.R) | A habitat model for each species, with a map of how sure it is | 20 minutes |
+| [`03_choose_sensor_sites.R`](03_choose_sensor_sites.R) | The optimisation problem: where the 100 recorders go | under a minute |
 
 ```
-Rscript download_species_counts.R
-Rscript fit_species_models.R
-Rscript choose_sensor_sites.R
+Rscript 01_download_species_counts.R
+Rscript 02_fit_species_models.R
+Rscript 03_choose_sensor_sites.R
 ```
 
-In a hurry? The finished species maps are in [`results/`](results), so you
-can run script (c) straight away and start changing the recipe.
+In a hurry? The counts and the finished species maps are included, so you
+can run script 03 straight away and start changing the recipe.
+
+## The table this step uses
+
+**`outputs/records_per_cell.csv`**: one row for every 1 km cell with at
+least one bird record since 2015, 9,890 rows, frozen as we downloaded it on
+29 November 2026.
+
+| cell | all_birds | brush_turkey | ey_robin | e_whipbird | ... |
+|---|---|---|---|---|---|
+| 24745 | 16 | 0 | 0 | 0 | ... |
+| 25235 | 3 | 0 | 0 | 0 | ... |
+
+| Column | Meaning |
+|---|---|
+| `cell` | The 1 km cell of the study grid, numbered the way the R package terra numbers cells |
+| `all_birds` | Records of any bird in the cell: our measure of survey effort |
+| one column per species | Records of that species in the cell. The short names are in [`species.csv`](species.csv) |
+
+These are counts only. No individual records are downloaded or kept.
 
 ## The communities
 
@@ -231,7 +251,7 @@ one row per site.
 
 ## Things to try
 
-All the settings are at the top of `choose_sensor_sites.R`.
+All the settings are at the top of `03_choose_sensor_sites.R`.
 
 - Change `threat_weights` so that only fire counts:
   `c(development = 0, fire = 1, unprotected = 0)`. Where do the sentinel

@@ -1,9 +1,25 @@
-# Files the scripts download or create. They are not ours to redistribute, or
-# are large, so they stay out of the repository. Run the scripts to make them.
-outputs/
+# Files the scripts create go in folders called "outputs". Most are large, or
+# quick to make again, so they stay out of the repository...
+**/outputs/*
 
-# Anything that must never be published: exact locations awaiting permission,
-# data shared with us under conditions, account details.
+# ...except the tables the models are fitted to. Those are kept, frozen as we
+# used them, so that you can open any step, see exactly what went into it,
+# and run it without running the steps before it. If you run an earlier
+# script yourself, it replaces the frozen table with a fresh one.
+!01_occurrence_records/outputs/boobook_ala_raw.csv
+!01_occurrence_records/outputs/boobook_presence_points.csv
+!03_habitat_model/outputs/training_points.csv
+!03_habitat_model/outputs/training_table.csv
+!03_habitat_model/outputs/breeding_places.csv
+!04_occupancy_model/outputs/night_survey_cell_weeks.csv
+!04_occupancy_model/outputs/occupancy_sites.csv
+!04_occupancy_model/outputs/visits_recorders.csv
+!04_occupancy_model/outputs/visits_birdata_surveys.csv
+!04_occupancy_model/outputs/visits_public_records.csv
+!07_bird_communities/outputs/records_per_cell.csv
+
+# Anything that must never be published: exact locations, data shared with
+# us under conditions, account details.
 data/private/
 *.env
 .env

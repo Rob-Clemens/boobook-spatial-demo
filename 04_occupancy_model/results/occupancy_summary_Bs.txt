@@ -1,24 +1,28 @@
 Southern Boobook occupancy, model Bs 
-Samples per chain 300000 | minutes 164.6 
+Samples per chain 300000 | minutes 205.9 
 
-Has it settled?  largest Rhat 1.122 (want below 1.1) | smallest ESS 182
-WAIC (lower is better): 3187.2  (recorders 715.7, night surveys 2471.5)
+Has it settled?  largest Rhat 1.066 (want below 1.1) | smallest ESS 190
+WAIC (lower is better): 4153.7  (recorders 716.5, Birdata surveys 1098.8, public records 2338.4)
 
 Occupancy effects (per one spread of the covariate; an interval that
 excludes 0 means a clear effect):
-             covariate   mean    low high
-           (Intercept)  1.870  1.090 3.10
- tree_cover_nearby_pct  0.483 -0.170 1.24
-       canopy_height_m -0.082 -1.101 0.89
-                  ndvi  0.722 -0.081 1.72
-     remnant_cover_pct -0.526 -1.515 0.34
-  people_per_km2_log10  0.476 -0.269 1.27
-  ae_suitability_logit  0.099 -0.553 0.78
+             covariate    mean    low high
+           (Intercept)  1.6268  1.026 2.41
+ tree_cover_nearby_pct  0.2985 -0.270 0.86
+       canopy_height_m -0.0498 -0.802 0.64
+                  ndvi  0.6099  0.033 1.22
+     remnant_cover_pct  0.0096 -0.647 0.69
+  people_per_km2_log10  0.4924 -0.044 1.09
+  ae_suitability_logit  0.0771 -0.422 0.58
 
-Recorder sites estimated occupied: 81 of 114 (95% interval 77 to 86); confirmed at 75
-Night-survey cells estimated occupied: 784 of 1034 (740 to 829); recorded in 477
+Recorder sites estimated occupied: 82 of 114 (95% interval 77 to 87); confirmed at 75
+Cells with surveys or records estimated occupied: 974 of 1286 (932 to 1016); Boobook recorded in 639
 
-Chance a recorder confirms a Boobook in a week at an occupied site:
-  10 hours of recording: 0.23 (0.17 to 0.29)
-  25 hours of recording: 0.44 (0.38 to 0.51)
-  50 hours of recording: 0.62 (0.55 to 0.69)
+At an occupied site, the chance that one week finds a Boobook
+(season averaged out):
+  recorder, 10 hours of recording    0.23 (0.17 to 0.29)
+  recorder, 25 hours of recording    0.44 (0.38 to 0.50)
+  recorder, 50 hours of recording    0.62 (0.55 to 0.69)
+  one Birdata survey not in daylight 0.75 (0.70 to 0.79)
+  one Birdata survey in daylight     0.50 (0.43 to 0.57)
+  a week with one public record      0.47 (0.44 to 0.50)

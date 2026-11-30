@@ -21,13 +21,23 @@
 # 1 km), so hundreds of thousands of records come back as one small table.
 #
 # Packages needed:  install.packages(c("httr", "jsonlite", "terra"))
-# Run it from this folder with:   Rscript make_effort_layer.R   (about a minute)
+# Run it from this folder with:   Rscript 02_make_effort_layer.R   (about a minute)
 # Outputs:  ../data/effort_bird_records_1km.tif
 #           figures/survey_effort.png
 
 library(httr)
 library(jsonlite)
 library(terra)
+# Work in this script's folder, whether you started in the project folder
+# (as RStudio does when you open the .Rproj file), in this folder, or in
+# another step's folder.
+step_folder <- "03_habitat_model"
+if (dir.exists(step_folder)) setwd(step_folder) else
+  if (dir.exists(file.path("..", step_folder))) setwd(file.path("..", step_folder))
+if (basename(getwd()) != step_folder) {
+  stop("Start R in the project folder, or in RStudio choose\n",
+       "Session > Set Working Directory > To Source File Location.")
+}
 
 # ---- settings -----------------------------------------------------------------
 lat_range <- c(-29.2, -24.3)

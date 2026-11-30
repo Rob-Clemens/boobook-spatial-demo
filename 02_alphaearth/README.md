@@ -4,6 +4,12 @@ This guide shows how to get AlphaEarth satellite embeddings for your own
 area, and four things to do with them: take the latest year, average over
 years, apply a neighbourhood function, and look up values at points.
 
+> **This step is optional.** No other step needs it. The repository
+> already includes the embeddings on a 1 km grid, the embeddings at every
+> training point, and a script that reads 10 m embeddings without any
+> account (step 3, script 05). Come here when you want embeddings for your
+> own area or your own points.
+
 You can follow it two ways. Both give the same answers.
 
 | | Code Editor (in your web browser) | Python (on your computer) |

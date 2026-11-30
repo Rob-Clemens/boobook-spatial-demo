@@ -18,10 +18,12 @@ the picture.
 ## Run it
 
 You need the two occupancy maps from step 4 and the habitat map from
-step 3. All three are included in the repository. From inside this folder:
+step 3. All three are included in the repository. Run the script in
+RStudio (open the project file, open the script, click *Source*) or with
+`Rscript` from a terminal:
 
 ```
-Rscript choose_recorder_sites.R Bs
+Rscript 01_choose_recorder_sites.R Bs
 ```
 
 It takes about a minute. `Bs` says which occupancy model from step 4 to
@@ -99,13 +101,15 @@ Recorders in each region (1 is the northernmost):
 
 | Region | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
-| Plan 1, best for the map | 34 | 31 | 18 | 12 | 10 | 15 |
-| Plan 2, at least 15 a region | 30 | 30 | 15 | 15 | 15 | 15 |
+| Plan 1, best for the map | 31 | 32 | 23 | 22 | 8 | 4 |
+| Plan 2, at least 15 a region | 28 | 32 | 15 | 15 | 15 | 15 |
 
-Plan 1 leaves regions 4 and 5 with 12 and 10 recorders. Plan 2 moves 8 of
-the 120 sites to bring both up to 15, taking them from the three regions
-with the most. It keeps 99.9% of the uncertainty that plan 1 covers. Here
-the regional rule is almost free.
+Plan 1 leaves the two southern regions, 5 and 6, with 8 and 4 recorders.
+Region 5, in the south-east, is where the map is already surest (the
+darkest shading). Region 6 is the smallest, with about half the cells of
+the others. Plan 2 moves 18 of the 120 sites to bring both regions up to
+15, taking them from regions 1, 3 and 4. It keeps 99.4% of the uncertainty
+that plan 1 covers. Here the regional rule is almost free.
 
 ### The price of the regional rule
 
@@ -113,15 +117,17 @@ The script then solves the problem for stricter and stricter minimums:
 
 | Minimum per region | Value kept, percent of plan 1 | Sites that moved | Fewest in any region |
 |---|---|---|---|
-| None (plan 1) | 100.0 | 0 | 10 |
-| 10 | 100.0 | 0 | 10 |
-| 15 (plan 2) | 99.9 | 8 | 15 |
-| 20 (an even split) | 101.1 | 30 | 20 |
+| None (plan 1) | 100.0 | 0 | 4 |
+| 10 | 99.9 | 8 | 10 |
+| 15 (plan 2) | 99.4 | 18 | 15 |
+| 20 (an even split) | 100.5 | 37 | 20 |
 
-- **A minimum of 10 costs nothing**, because plan 1 already gives every
-  region at least 10. A rule that changes nothing is called *not binding*.
-  Always check whether a rule binds before you argue about it.
-- **A minimum of 15 moves 8 sites and costs a tenth of one percent.**
+- **Check whether a rule binds.** Plan 1 already gives every region at
+  least 4, so a minimum of 4 or fewer asks for nothing new. A rule like
+  that is called *not binding*, and it costs nothing. Always check before
+  you argue about a rule.
+- **A minimum of 10 moves 8 sites and costs a tenth of one percent.**
+- **A minimum of 15 moves 18 sites and costs about half of one percent.**
 - **A minimum of 20 scores higher than plan 1.** That should be impossible:
   adding a rule can never improve the true best answer. It happens because
   the greedy method does not find the true best answer. The rule pushed it,
@@ -152,6 +158,16 @@ The files:
   to collect the data and refit the model.
 - **The plan is only as good as the uncertainty map.** That is why step 4
   spends so long on the spatial model.
+- **Even the map's own random noise moves sites.** The spatial map in
+  step 4 is built from random draws, so drawing it again from the same
+  fitted model gives a very slightly different map. We did that and solved
+  the problem again. Of the 120 sites in plan 1, 70 stayed exactly where
+  they were and another 30 moved less than 5 km. The number of recorders
+  in each region changed by up to three. The price of the regional rule
+  stayed under one percent. So trust the pattern and the price, and treat
+  the exact sites as one good answer among many.
+  [Step 4](../04_occupancy_model#run-it-twice-answers-that-change-a-little-each-time)
+  says why this happens and what to do about it.
 - **120 recorders cannot cover a region this size.** Even plan 1 puts only
   12% of the map's total uncertainty within 5 km of a recorder.
 - **Change the question and the answer moves.** In the talk, the plan

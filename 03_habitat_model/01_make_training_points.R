@@ -18,12 +18,22 @@
 # 3. Saves both sets in one table.
 #
 # Packages needed:  install.packages("terra")
-# Run it from this folder with:   Rscript make_training_points.R
+# Run it from this folder with:   Rscript 01_make_training_points.R
 # Inputs:   ../01_occurrence_records/outputs/boobook_presence_points.csv
 #           ../data/study_area_1km.tif
 # Output:   outputs/training_points.csv   (columns lon, lat, pa)
 
 library(terra)      # reads maps and converts between coordinate systems
+# Work in this script's folder, whether you started in the project folder
+# (as RStudio does when you open the .Rproj file), in this folder, or in
+# another step's folder.
+step_folder <- "03_habitat_model"
+if (dir.exists(step_folder)) setwd(step_folder) else
+  if (dir.exists(file.path("..", step_folder))) setwd(file.path("..", step_folder))
+if (basename(getwd()) != step_folder) {
+  stop("Start R in the project folder, or in RStudio choose\n",
+       "Session > Set Working Directory > To Source File Location.")
+}
 
 # ---- settings -----------------------------------------------------------------
 n_background <- 3000     # how many background points
@@ -76,7 +86,12 @@ cat("Background points:", nrow(b_lonlat), "(at least", keep_away_m,
 training <- data.frame(
   lon = c(presence$lon, round(b_lonlat[, 1], 6)),
   lat = c(presence$lat, round(b_lonlat[, 2], 6)),
-  pa = c(rep(1, nrow(presence)), rep(0, nrow(b_lonlat))))
+  pa = c(rep(1, nrow(presence)), rep(0, nrow(b_lonlat))),
+  # where each presence point came from, so that the credit and the licence
+  # travel with it (blank for background points)
+  record_id = c(presence$record_id, rep("", nrow(b_lonlat))),
+  data_resource = c(presence$data_resource, rep("", nrow(b_lonlat))),
+  licence = c(presence$licence, rep("", nrow(b_lonlat))))
 write.csv(training, "outputs/training_points.csv", row.names = FALSE)
 cat("Saved", nrow(training), "points to outputs/training_points.csv\n")
 cat("Next: look up the AlphaEarth embeddings at these points with\n",

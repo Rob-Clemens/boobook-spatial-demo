@@ -18,7 +18,7 @@
 #    having learned anything that carries to new country. So we cut the map
 #    into blocks of 0.1 degree (about 10 km), and always test on whole
 #    blocks the model has never seen.
-# 2. We score the MAP, not the full model. The map in step 3e is drawn with
+# 2. We score the MAP, not the full model. The map in step 05 is drawn with
 #    survey effort held at its average, so that it shows habitat and not
 #    birdwatchers. We test the model the same way. A model can score well
 #    just by knowing where people go, and that is not what we want to know.
@@ -26,8 +26,10 @@
 # The score is the AUC: 0.5 is a coin toss, 1.0 is perfect.
 #
 # Packages needed:  install.packages(c("terra", "glmnet", "maxnet", "jsonlite"))
-# Run it from this folder with:   Rscript fit_habitat_models.R   (about 10 minutes)
-# Inputs:   outputs/training_table.csv        (points with embeddings)
+# Run it with:      Rscript 04_fit_habitat_models.R      (about 10 minutes)
+#   To use another table of points, name it, for example the 1 km one from
+#   step 01b:  Rscript 04_fit_habitat_models.R outputs/training_table_1km.csv
+# Inputs:   outputs/training_table.csv        (points with embeddings; included)
 #           outputs/breeding_places.csv
 #           ../data/effort_bird_records_1km.tif
 # Outputs:  results/model_comparison.csv
@@ -38,6 +40,16 @@ library(terra)      # maps
 library(glmnet)     # penalised regression (the linear classifier)
 library(maxnet)     # MaxEnt
 library(jsonlite)   # writes the fitted model as a small text file
+# Work in this script's folder, whether you started in the project folder
+# (as RStudio does when you open the .Rproj file), in this folder, or in
+# another step's folder.
+step_folder <- "03_habitat_model"
+if (dir.exists(step_folder)) setwd(step_folder) else
+  if (dir.exists(file.path("..", step_folder))) setwd(file.path("..", step_folder))
+if (basename(getwd()) != step_folder) {
+  stop("Start R in the project folder, or in RStudio choose\n",
+       "Session > Set Working Directory > To Source File Location.")
+}
 
 # ---- settings -----------------------------------------------------------------
 block_degrees <- 0.1     # size of the spatial blocks (about 10 km)
@@ -47,7 +59,10 @@ dir.create("results", showWarnings = FALSE)
 dir.create("figures", showWarnings = FALSE)
 
 # ---- the table ------------------------------------------------------------------
-points <- read.csv("outputs/training_table.csv")
+arguments <- commandArgs(trailingOnly = TRUE)
+table_file <- if (length(arguments)) arguments[1] else "outputs/training_table.csv"
+cat("Training table:", table_file, "\n")
+points <- read.csv(table_file)
 
 # Add survey effort: read the effort map at every point. We use the
 # logarithm because the difference between 1 and 10 records matters far more
@@ -209,7 +224,7 @@ for (set_name in names(record_sets)) {
   results <- add_result(results, set_name, "Linear classifier", linear$map_folds,
                         linear$full_folds, started)
   say(results)
-  # Save the fitted model so step 3e can draw the map. A linear model is
+  # Save the fitted model so step 05 can draw the map. A linear model is
   # just a list of weights, so it fits in a small text file.
   weights <- as.matrix(coef(linear$model, s = linear$strength))[, 1]
   cat(sprintf("    best mix %.1f, strength %.4f; variables the penalty kept: %d of %d\n",

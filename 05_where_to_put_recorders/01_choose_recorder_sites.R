@@ -33,7 +33,7 @@
 # for coverage problems like this one.
 #
 # Packages needed:  install.packages("terra")
-# Run it from this folder with:   Rscript choose_recorder_sites.R Bs
+# Run it from this folder with:   Rscript 01_choose_recorder_sites.R Bs
 #   (Bs or B = which occupancy model from step 4 to use)
 # Outputs: results/recorder_plan_best.csv
 #          results/recorder_plan_min_per_region.csv
@@ -41,6 +41,16 @@
 #          figures/recorder_plans.png
 
 library(terra)
+# Work in this script's folder, whether you started in the project folder
+# (as RStudio does when you open the .Rproj file), in this folder, or in
+# another step's folder.
+step_folder <- "05_where_to_put_recorders"
+if (dir.exists(step_folder)) setwd(step_folder) else
+  if (dir.exists(file.path("..", step_folder))) setwd(file.path("..", step_folder))
+if (basename(getwd()) != step_folder) {
+  stop("Start R in the project folder, or in RStudio choose\n",
+       "Session > Set Working Directory > To Source File Location.")
+}
 
 # ---- settings (change these and run again) --------------------------------
 args <- commandArgs(trailingOnly = TRUE)

@@ -38,7 +38,7 @@
 # see what the rule changes.
 #
 # Packages needed:  install.packages("terra")
-# Run it from this folder with:   Rscript choose_sensor_sites.R   (under a minute)
+# Run it from this folder with:   Rscript 03_choose_sensor_sites.R   (under a minute)
 # Inputs:   results/species_probability_1km.tif, species_uncertainty_1km.tif
 #           ../data/threat_layers_1km.tif, ../data/covariates_1km.tif
 # Outputs:  results/sensor_plan.csv
@@ -46,6 +46,16 @@
 #           figures/sensor_plan.png
 
 library(terra)
+# Work in this script's folder, whether you started in the project folder
+# (as RStudio does when you open the .Rproj file), in this folder, or in
+# another step's folder.
+step_folder <- "07_bird_communities"
+if (dir.exists(step_folder)) setwd(step_folder) else
+  if (dir.exists(file.path("..", step_folder))) setwd(file.path("..", step_folder))
+if (basename(getwd()) != step_folder) {
+  stop("Start R in the project folder, or in RStudio choose\n",
+       "Session > Set Working Directory > To Source File Location.")
+}
 
 # ---- settings (change these and run again) ---------------------------------------
 sentinel_per_community <- 25

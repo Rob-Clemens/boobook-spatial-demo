@@ -21,7 +21,7 @@
 # of the cell the layer covers.
 #
 # Packages needed:  install.packages(c("httr", "jsonlite", "terra"))
-# Run it from this folder with:   Rscript make_threat_layers.R   (about 5 minutes)
+# Run it from this folder with:   Rscript 00_optional_make_threat_layers.R   (about 5 minutes)
 # Output:   ../data/threat_layers_1km.tif
 #
 # Sources and licences are listed in ../data/README.md.
@@ -29,6 +29,16 @@
 library(httr)
 library(jsonlite)
 library(terra)
+# Work in this script's folder, whether you started in the project folder
+# (as RStudio does when you open the .Rproj file), in this folder, or in
+# another step's folder.
+step_folder <- "07_bird_communities"
+if (dir.exists(step_folder)) setwd(step_folder) else
+  if (dir.exists(file.path("..", step_folder))) setwd(file.path("..", step_folder))
+if (basename(getwd()) != step_folder) {
+  stop("Start R in the project folder, or in RStudio choose\n",
+       "Session > Set Working Directory > To Source File Location.")
+}
 
 study <- rast("../data/study_area_1km.tif")
 detail <- 3                 # small pixels per cell, each way (about 333 m)

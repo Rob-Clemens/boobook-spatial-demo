@@ -38,7 +38,7 @@
 # embeddings in data/alphaearth_1km.tif.
 #
 # Packages needed:  install.packages(c("terra", "glmnet", "maxnet", "jsonlite"))
-# Run it from this folder with:   Rscript map_uncertainty.R   (about 3 minutes)
+# Run it from this folder with:   Rscript 06_map_uncertainty.R   (about 3 minutes)
 # Inputs:   outputs/training_table.csv, outputs/breeding_places.csv
 #           results/linear_model_<set>.json      (from step 3d)
 #           ../data/alphaearth_1km.tif, ../data/effort_bird_records_1km.tif
@@ -51,6 +51,16 @@ library(terra)
 library(glmnet)
 library(maxnet)
 library(jsonlite)
+# Work in this script's folder, whether you started in the project folder
+# (as RStudio does when you open the .Rproj file), in this folder, or in
+# another step's folder.
+step_folder <- "03_habitat_model"
+if (dir.exists(step_folder)) setwd(step_folder) else
+  if (dir.exists(file.path("..", step_folder))) setwd(file.path("..", step_folder))
+if (basename(getwd()) != step_folder) {
+  stop("Start R in the project folder, or in RStudio choose\n",
+       "Session > Set Working Directory > To Source File Location.")
+}
 
 # ---- settings -----------------------------------------------------------------
 n_refits <- 30           # how many times to re-draw and refit
@@ -113,12 +123,12 @@ for (set_name in names(record_sets)) {
   cells <- cells[, model$variables]
 
   # A check: the model from step 3d, applied here in R, should give the same
-  # 1 km map that Earth Engine drew in step 3e.
+  # 1 km map that step 05 saved.
   in_r <- plogis(model$constant + as.numeric(cells %*% model$weights))
-  from_earth_engine <- values(rast(file.path(
+  saved_map <- values(rast(file.path(
     "results", paste0("boobook_suitability_1km_", key, ".tif"))))[in_area, 1]
-  cat(sprintf("\n%s\n  check against the Earth Engine map: correlation %.3f\n", set_name,
-              cor(in_r, from_earth_engine, use = "complete.obs")))
+  cat(sprintf("\n%s\n  check against the map saved by step 05: correlation %.3f\n", set_name,
+              cor(in_r, saved_map, use = "complete.obs")))
   rank_of_full_model[[set_name]] <- rank_of(in_r)
 
   # The bootstrap: re-draw whole blocks, refit, map. One column per refit.

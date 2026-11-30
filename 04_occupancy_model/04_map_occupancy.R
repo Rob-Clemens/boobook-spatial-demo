@@ -7,14 +7,32 @@
 # SPREAD (standard deviation) says how unsure we are. The spread map is what
 # step 5 uses to decide where new recorders would help most.
 #
+# A SECOND RUN GIVES A SLIGHTLY DIFFERENT SPATIAL MAP
+# For the spatial version (Bs), each plausible answer includes a random draw
+# of the spatial effect at every cell, worked out on several processor
+# threads at once. So two runs from the same fitted model differ a little,
+# and fixing the random seed does not prevent it. The guide says by how much.
+#
 # Packages needed:  install.packages(c("spOccupancy", "terra"))
-# Run it from this folder with:   Rscript map_occupancy.R Bs
+# Run it with:      Rscript 04_map_occupancy.R Bs
+#   (about a minute for A or B, about 10 minutes for Bs)
+# Input:   outputs/fit_<model>.rds, saved by 03_fit_occupancy.R
 # Outputs: results/boobook_occupancy_1km_<model>.tif       (best estimate)
 #          results/boobook_occupancy_sd_1km_<model>.tif    (how unsure)
 #          figures/occupancy_maps_<model>.png
 
 library(spOccupancy)
 library(terra)
+# Work in this script's folder, whether you started in the project folder
+# (as RStudio does when you open the .Rproj file), in this folder, or in
+# another step's folder.
+step_folder <- "04_occupancy_model"
+if (dir.exists(step_folder)) setwd(step_folder) else
+  if (dir.exists(file.path("..", step_folder))) setwd(file.path("..", step_folder))
+if (basename(getwd()) != step_folder) {
+  stop("Start R in the project folder, or in RStudio choose\n",
+       "Session > Set Working Directory > To Source File Location.")
+}
 
 args <- commandArgs(trailingOnly = TRUE)
 model <- if (length(args) >= 1) args[1] else "Bs"

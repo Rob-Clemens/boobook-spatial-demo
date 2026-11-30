@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+type: software
+title: "Boobook spatial demo: from owl records to a survey plan"
+abstract: >-
+  A teaching example that walks through the methods behind a talk on
+  Powerful Owl survey design at the Ecological Society of Australia
+  conference 2026, using the Southern Boobook and public data: occurrence
+  records, AlphaEarth satellite embeddings, a habitat model, an occupancy
+  model, optimised placement of sound recorders, a territory population
+  model, and bird communities.
+authors:
+  - family-names: Clemens
+    given-names: Robert
+    affiliation: Australian Research Data Commons
+repository-code: "https://github.com/Rob-Clemens/boobook-spatial-demo"
+url: "https://github.com/Rob-Clemens/boobook-spatial-demo"
+license: Apache-2.0
+date-released: 2026-11-30
+keywords:
+  - ecoacoustics
+  - occupancy model
+  - species distribution model
+  - survey design
+  - uncertainty
+  - Southern Boobook
+  - R

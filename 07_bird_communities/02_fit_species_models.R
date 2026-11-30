@@ -27,7 +27,7 @@
 # because cells in the same block are not independent pieces of evidence.
 #
 # Packages needed:  install.packages(c("terra", "glmnet"))
-# Run it from this folder with:   Rscript fit_species_models.R   (about 20 minutes)
+# Run it from this folder with:   Rscript 02_fit_species_models.R   (about 20 minutes)
 # Inputs:   outputs/records_per_cell.csv     (from step 7a)
 #           ../data/alphaearth_1km.tif       (included)
 # Outputs:  results/species_probability_1km.tif   (one layer per species)
@@ -37,6 +37,16 @@
 
 library(terra)
 library(glmnet)
+# Work in this script's folder, whether you started in the project folder
+# (as RStudio does when you open the .Rproj file), in this folder, or in
+# another step's folder.
+step_folder <- "07_bird_communities"
+if (dir.exists(step_folder)) setwd(step_folder) else
+  if (dir.exists(file.path("..", step_folder))) setwd(file.path("..", step_folder))
+if (basename(getwd()) != step_folder) {
+  stop("Start R in the project folder, or in RStudio choose\n",
+       "Session > Set Working Directory > To Source File Location.")
+}
 
 # ---- settings -----------------------------------------------------------------
 min_records <- 15        # a cell is "well surveyed" with this many bird records

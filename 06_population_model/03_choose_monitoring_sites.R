@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # Step 6c. Read the model's answer, and choose where to watch.
 #
-# *** BUILT ON MADE-UP RATES (see run_population_model.R). ***
+# *** BUILT ON MADE-UP RATES (see 02_run_population_model.R). ***
 # The pattern is the lesson, not the numbers.
 #
 # Two things come out of the population model.
@@ -26,10 +26,21 @@
 # the same runs would flatter the choice.
 #
 # Packages needed:  none beyond R itself
-# Run it from this folder with:   Rscript choose_monitoring_sites.R
+# Run it from this folder with:   Rscript 03_choose_monitoring_sites.R
 # Outputs:  results/monitoring_sites.csv
 #           figures/what_a_decline_looks_like.png
 #           figures/monitoring_sites.png
+
+# Work in this script's folder, whether you started in the project folder
+# (as RStudio does when you open the .Rproj file), in this folder, or in
+# another step's folder.
+step_folder <- "06_population_model"
+if (dir.exists(step_folder)) setwd(step_folder) else
+  if (dir.exists(file.path("..", step_folder))) setwd(file.path("..", step_folder))
+if (basename(getwd()) != step_folder) {
+  stop("Start R in the project folder, or in RStudio choose\n",
+       "Session > Set Working Directory > To Source File Location.")
+}
 
 # ---- settings -----------------------------------------------------------------
 how_many <- c("early warning" = 15, "slower decline" = 8, "stronghold" = 7)
@@ -122,6 +133,7 @@ chosen <- take(chosen, "slower decline", soonest)
 chosen <- take(chosen, "stronghold", -lost20)
 sites <- data.frame(kind = kind[chosen], territory = chosen,
                     x = territories$x[chosen], y = territories$y[chosen],
+                    lon = territories$lon[chosen], lat = territories$lat[chosen],
                     suburban = territories$suburban[chosen],
                     pairs_lost_10y = round(lost10[chosen], 2),
                     pairs_lost_20y = round(lost20[chosen], 2))
