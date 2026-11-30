@@ -10,7 +10,7 @@ years, apply a neighbourhood function, and look up values at points.
 > account (step 3, script 05). Come here when you want embeddings for your
 > own area or your own points.
 
-You can follow it two ways. Both give the same answers.
+You can follow it two ways. Both use the same Earth Engine calls.
 
 | | Code Editor (in your web browser) | Python (on your computer) |
 |---|---|---|
@@ -36,7 +36,9 @@ Useful facts:
 - **Years:** one image per calendar year, 2017 to 2024.
 - **Bands:** 64, named `A00` to `A63`. A single band has no meaning by
   itself. Use them together.
-- **Length:** each pixel's 64 numbers form a vector of length 1.
+- **Scaling:** each pixel's 64 numbers are scaled so that their squares
+  add up to 1. (Mathematicians say the vector has length 1. That is not
+  the same as `length()` in R, which would say 64.)
 
 ![Four views of one small area](figures/alphaearth_small_area.png)
 
@@ -214,9 +216,10 @@ routes:
   exactly the same numbers.
 - **Always give `scale: 10`.** If you leave the scale out, Earth Engine
   picks one for you, and it may not be the 10 m you expect.
-- **A mean of embeddings is no longer length 1.** That is fine for the
-  linear models used here. If a method needs length-1 vectors, divide each
-  vector by its length afterwards.
+- **After averaging, the squares no longer add up to 1.** That is fine for
+  the linear models used here. If a method needs them to, rescale each
+  pixel's 64 numbers afterwards: divide them by the square root of the sum
+  of their squares.
 - **A large neighbourhood at 10 m is slow.** For a 1 km radius, work at a
   coarser scale such as 100 m unless you need the detail.
 - **Match the year to your question.** For a record from 2019, the 2019

@@ -22,7 +22,8 @@
 #
 # Packages needed:  install.packages("terra")
 # Run it from this folder with:   Rscript 01_make_territories.R Bs
-#   (Bs or B = which occupancy model from step 4 to use)
+#   (Bs or B = which occupancy model from step 4 to use. In RStudio, Source
+#   uses Bs; to use B, change "Bs" in the "model <-" line under "settings")
 # Outputs:  results/territories.csv
 #           figures/territories.png
 

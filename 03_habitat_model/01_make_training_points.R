@@ -94,6 +94,8 @@ training <- data.frame(
   licence = c(presence$licence, rep("", nrow(b_lonlat))))
 write.csv(training, "outputs/training_points.csv", row.names = FALSE)
 cat("Saved", nrow(training), "points to outputs/training_points.csv\n")
-cat("Next: look up the AlphaEarth embeddings at these points with\n",
-    " python ../02_alphaearth/python/03_sample_embeddings_at_points.py",
-    "outputs/training_points.csv outputs/training_table.csv\n")
+cat("Next: the points need their satellite embeddings.\n",
+    " If you have not changed the points, the 10 m embeddings are already\n",
+    " included as outputs/training_table.csv: go on to 04_fit_habitat_models.R.\n",
+    " If you have changed them, run 01b_optional_sample_embeddings_1km.R\n",
+    " (1 km embeddings, no account needed), or see the step 2 guide for 10 m.\n")

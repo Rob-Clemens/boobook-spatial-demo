@@ -1,7 +1,7 @@
 # Step 1. Getting and cleaning occurrence records
 
 **Goal:** a clean list of places where Southern Boobooks have been recorded,
-ready to match with satellite data in step 2.
+ready to match with satellite data. Step 3 uses the matched table.
 
 ## What to install
 
@@ -85,8 +85,8 @@ Your numbers will be a little higher, because people add records every day.
    model that ignores this learns "owls like suburbs". Step 3 shows one way
    to deal with it, and how far that gets you.
 2. **Precision matters.** We only keep records located to 500 m or better,
-   because step 2 looks up satellite data in 10 m squares. A vague location
-   would be matched to the wrong forest.
+   because the satellite data are looked up in 10 m squares. A vague
+   location would be matched to the wrong forest.
 3. **Every record keeps its own licence.** The download prints a table of
    the licences. Most Boobook records here come from BirdLife Australia's
    Birdata, Queensland's WildNet and iNaturalist, and many are licensed for

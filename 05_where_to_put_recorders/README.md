@@ -27,7 +27,8 @@ Rscript 01_choose_recorder_sites.R Bs
 ```
 
 It takes about a minute. `Bs` says which occupancy model from step 4 to
-use: the spatial version, whose map of uncertainty is the most honest.
+use: the spatial version, whose map of uncertainty is the most honest. In
+RStudio, *Source* uses Bs without being told.
 
 ## The idea
 
@@ -48,9 +49,11 @@ An optimisation problem has three parts. Here they are in plain words.
 The rules:
 
 1. Recorders are at least 4 km apart.
-2. No new recorder within 1 km of one we already have.
-3. Half go in likely habitat and half in unlikely habitat. A model is only
-   tested where it says "no" if somebody goes and listens there.
+2. No new recorder in the same 1 km cell as one we already have, or in
+   the eight cells around it.
+3. Half go in likely habitat (the best quarter of the habitat map) and
+   half in unlikely habitat (the worst quarter). A model is only tested
+   where it says "no" if somebody goes and listens there.
 4. **Every region gets at least 15 recorders.**
 
 Rule 4 is the interesting one. Recorders placed only where the map is
@@ -126,8 +129,9 @@ The script then solves the problem for stricter and stricter minimums:
   least 4, so a minimum of 4 or fewer asks for nothing new. A rule like
   that is called *not binding*, and it costs nothing. Always check before
   you argue about a rule.
-- **A minimum of 10 moves 8 sites and costs a tenth of one percent.**
-- **A minimum of 15 moves 18 sites and costs about half of one percent.**
+- **A minimum of 10 moves 8 sites, and a minimum of 15 moves 18.** Both
+  cost under one percent, which is less than this method can measure (see
+  the next point).
 - **A minimum of 20 scores higher than plan 1.** That should be impossible:
   adding a rule can never improve the true best answer. It happens because
   the greedy method does not find the true best answer. The rule pushed it,
@@ -135,7 +139,8 @@ The script then solves the problem for stricter and stricter minimums:
   so as noise.
 - **The price depends on the problem.** In the Powerful Owl work, where the
   existing recorders sat in two of six regions, requiring 10 new recorders
-  in every region cost about 4% of the plan's value.
+  in every region cost about 4% of the plan's value. (That figure is from
+  the talk. It cannot be checked from this repository.)
 
 The files:
 

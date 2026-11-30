@@ -129,10 +129,11 @@ Scores on 10 km blocks the model had never seen (AUC: 0.5 is a coin toss):
 
 **What to notice.** The maps work well for birds tied to one kind of
 country (Wonga Pigeon, White-cheeked Honeyeater, Eastern Whipbird). For
-birds found almost everywhere (Welcome Swallow, Rainbow Lorikeet,
-Australian Magpie) the map is no better than knowing how many birdwatchers
-visited. That is the lesson of step 3 again, and it matters below: a
-community made of common birds is hard to pin down.
+9 of the 16 species the map is no better than knowing how many
+birdwatchers visited. Those nine include every species of the tropical
+and subtropical woodland community, and the Noisy Miner. That is the
+lesson of step 3 again, and it matters below: a community made of common
+birds is hard to pin down, and so is the miner.
 
 ## From species to communities
 
@@ -142,7 +143,7 @@ For each community and each 1 km cell:
 |---|---|
 | **score** | The average probability of its five species |
 | **likely** | At least four of the five species are more likely than not |
-| **sure** | Still true after every probability is lowered by its uncertainty |
+| **sure** | Still true after every probability is lowered by its uncertainty (one standard deviation of the 30 bootstrap maps) |
 
 | Community | Likely in | Sure in |
 |---|---|---|
@@ -221,14 +222,20 @@ Sentinel sites for each community:
   occurs.** A recorder that goes where the community turns out to be
   absent tells you nothing about how it changes.
 - **Sentinel and reference sites differ most in threat.** The middle
-  sentinel site has a threat of about 0.6. The middle reference site has a
-  threat of 0, which means protected, not earmarked for development and
-  unburnt in ten years. All 25 reference sites are in protected areas,
-  against 2 of the 75 sentinel sites.
+  sentinel site has a threat of 0.56 to 0.67, depending on the community.
+  The middle reference site has a threat of 0, which means protected, not
+  earmarked for development and unburnt in ten years. All 25 reference
+  sites are in protected areas, against 2 of the 75 sentinel sites.
 - **Reference sites are not free of Noisy Miners.** The chance of a miner
   at the middle reference site is 0.34 in wet forest and about 0.5 in the
   two woodlands. Miners are common in that country, so these are the least
   affected places available, not untouched ones.
+- **Sentinel sites are not free of them either, whatever the recipe
+  says.** The shift index looks for places where miners are "not there
+  yet". But at the middle sentinel site a miner is already about as likely
+  to be on the list as not (0.50 to 0.61). The miner map is no better than
+  survey effort alone, so the two miner terms cannot do much here, and
+  threat probably does most of the choosing.
 
 The plan is saved as [`results/sensor_plan.csv`](results/sensor_plan.csv),
 one row per site.

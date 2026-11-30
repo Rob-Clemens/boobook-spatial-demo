@@ -139,8 +139,11 @@ country around the recorders.
 | `day_share` | The share of those surveys known to have started in daylight (7 am to 5 pm). A survey with no start time counts as not in daylight |
 | `boobook_detected` | 1 if any of them recorded a Southern Boobook, otherwise 0 |
 
-Surveys were kept if they recorded at least one of seven night birds, were
-located to 500 m or better, and were not 5 km area searches. Individual
+Surveys were kept if they recorded at least one of seven night birds (the
+Southern Boobook is one of the seven), were located to 500 m or better,
+and were not 5 km area searches. Because the Boobook counts, a survey that
+recorded only a Boobook is in the table, and could never have been a zero:
+the step 4 guide explains why that matters. Individual
 surveys, observers and exact survey points are not included. The table is
 shared with the agreement of BirdLife Australia. Please credit BirdLife
 Australia and Birdata if you reuse it.

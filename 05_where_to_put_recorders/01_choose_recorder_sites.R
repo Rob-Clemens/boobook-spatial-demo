@@ -10,9 +10,11 @@
 #   Choose 120 cells so that as much uncertainty as possible lies within
 #   5 km of a recorder, subject to these rules:
 #     - recorders are at least 4 km apart
-#     - none within 1 km of a recorder we already have
-#     - half go in likely habitat and half in unlikely habitat (a model is
-#       only tested where it says "no" if somebody listens there)
+#     - none in the same 1 km cell as a recorder we already have, or in the
+#       eight cells around it
+#     - half go in likely habitat (the best quarter of the habitat map) and
+#       half in unlikely habitat (the worst quarter). A model is only tested
+#       where it says "no" if somebody listens there
 #     - (second plan only) EVERY REGION GETS AT LEAST 15 RECORDERS
 #
 # We solve it twice:
@@ -34,10 +36,12 @@
 #
 # Packages needed:  install.packages("terra")
 # Run it from this folder with:   Rscript 01_choose_recorder_sites.R Bs
-#   (Bs or B = which occupancy model from step 4 to use)
+#   (Bs or B = which occupancy model from step 4 to use. In RStudio, Source
+#   uses Bs; to use B, change "Bs" in the "model <-" line under "settings")
 # Outputs: results/recorder_plan_best.csv
 #          results/recorder_plan_min_per_region.csv
 #          results/recorders_per_region.csv
+#          results/price_of_the_regional_rule.csv
 #          figures/recorder_plans.png
 
 library(terra)
@@ -109,6 +113,9 @@ region_map <- rast(unsure_map); values(region_map) <- region
 allowed <- usable
 existing <- unique(read.csv("../data/recorder_weeks_1km.csv")$cell)
 for (cell in existing) {
+  # distances are between cell centres, and the recorder can be anywhere in
+  # its cell, so we add half a cell (500 m) to be safe. With the setting of
+  # 1 km this rules out the recorder's own cell and the eight around it.
   allowed <- allowed & sqrt((x - x[cell])^2 + (y - y[cell])^2) >
     away_from_existing_km * 1000 + 500
 }
@@ -192,7 +199,7 @@ print(per_region, row.names = FALSE)
 cat(sprintf("\nUncertainty within %d km of a recorder: plan 1 covers %.1f%% of the map total, plan 2 covers %.1f%%\n",
             reach_km, 100 * best_plan$covered / all_uncertainty,
             100 * region_plan$covered / all_uncertainty))
-cat(sprintf("So requiring %d recorders in every region keeps %.0f%% of the best plan's value.\n",
+cat(sprintf("So requiring %d recorders in every region keeps %.1f%% of the best plan's value.\n",
             min_per_region, kept))
 moved <- sum(!(region_plan$sites$cell %in% best_plan$sites$cell))
 cat(moved, "of the", nrow(region_plan$sites), "sites differ between the two plans\n")

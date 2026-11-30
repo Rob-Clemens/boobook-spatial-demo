@@ -9,14 +9,19 @@
 #
 # A SECOND RUN GIVES A SLIGHTLY DIFFERENT SPATIAL MAP
 # For the spatial version (Bs), each plausible answer includes a random draw
-# of the spatial effect at every cell, worked out on several processor
-# threads at once. So two runs from the same fitted model differ a little,
-# and fixing the random seed does not prevent it. The guide says by how much.
+# of the spatial effect at every cell. To save time the work is shared
+# among four processor threads, and then two runs from the same fitted
+# model differ a little, even with the random seed fixed. With one thread
+# the map repeats exactly, and takes about twice as long: see "threads"
+# below. The guide says how much two runs differ.
 #
 # Packages needed:  install.packages(c("spOccupancy", "terra"))
-# Run it with:      Rscript 04_map_occupancy.R Bs
-#   (about a minute for A or B, about 10 minutes for Bs)
-# Input:   outputs/fit_<model>.rds, saved by 03_fit_occupancy.R
+# Run it with:      Rscript 04_map_occupancy.R B
+#   (A, B or Bs: the version you fitted with 03_fit_occupancy.R. In RStudio,
+#   Source uses B; for another version change "B" in the "model <-" line
+#   below. About a minute for A or B, about 11 minutes for Bs)
+# Input:   outputs/fit_<model>.rds, saved by 03_fit_occupancy.R. The fitted
+#          models are too large to include, so run that script first.
 # Outputs: results/boobook_occupancy_1km_<model>.tif       (best estimate)
 #          results/boobook_occupancy_sd_1km_<model>.tif    (how unsure)
 #          figures/occupancy_maps_<model>.png
@@ -35,8 +40,17 @@ if (basename(getwd()) != step_folder) {
 }
 
 args <- commandArgs(trailingOnly = TRUE)
-model <- if (length(args) >= 1) args[1] else "Bs"
-saved <- readRDS(file.path("outputs", paste0("fit_", model, ".rds")))
+model <- if (length(args) >= 1) args[1] else "B"
+threads <- 4     # processor threads for the spatial version. 4 is quick, but
+                 # the map then differs a little from run to run. Use 1 for
+                 # a map that repeats exactly (about twice as slow).
+set.seed(2026)   # fixes the random draws: enough to repeat when threads is 1
+fit_file <- file.path("outputs", paste0("fit_", model, ".rds"))
+if (!file.exists(fit_file)) {
+  stop("There is no fitted model for version ", model, " yet. Run 03_fit_occupancy.R ",
+       "for that version first: it saves ", fit_file, ".")
+}
+saved <- readRDS(fit_file)
 fit <- saved$fit; vars <- saved$occ_vars; sites <- saved$sites
 
 # ---- the map layers for every cell ---------------------------------------
@@ -77,7 +91,7 @@ for (first in seq(1, n, by = 4000)) {
   if (model == "Bs") {
     pred <- predict(fit, X.0 = X[first:last, , drop = FALSE],
                     coords.0 = coords[first:last, , drop = FALSE],
-                    n.omp.threads = 4, verbose = FALSE)
+                    n.omp.threads = threads, verbose = FALSE)
   } else {
     pred <- predict(fit, X.0 = X[first:last, , drop = FALSE])
   }
@@ -105,7 +119,9 @@ png(file.path("figures", paste0("occupancy_maps_", model, ".png")),
 par(mfrow = c(1, 2), mar = c(1, 1, 3, 4))
 plot(mean_map, col = hcl.colors(50, "viridis"), range = c(0, 1), axes = FALSE,
      main = "Chance a 1 km cell is occupied")
-plot(sd_map, col = hcl.colors(50, "inferno"), axes = FALSE,
+# The same colour scale for every version, so that their maps can be compared
+# side by side. 0.5 is the largest spread a chance between 0 and 1 can have.
+plot(sd_map, col = hcl.colors(50, "inferno"), range = c(0, 0.5), axes = FALSE,
      main = "How unsure we are (spread)")
 dev.off()
 cat("Maps saved in results/ and figures/\n")

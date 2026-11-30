@@ -29,6 +29,9 @@
 # Run it with:      Rscript 04_fit_habitat_models.R      (about 10 minutes)
 #   To use another table of points, name it, for example the 1 km one from
 #   step 01b:  Rscript 04_fit_habitat_models.R outputs/training_table_1km.csv
+#   (in RStudio, change "outputs/training_table.csv" in the "table_file <-"
+#   line below). Take care: that REPLACES the fitted models in results/,
+#   which scripts 05 and 06 and steps 4 to 6 build on.
 # Inputs:   outputs/training_table.csv        (points with embeddings; included)
 #           outputs/breeding_places.csv
 #           ../data/effort_bird_records_1km.tif

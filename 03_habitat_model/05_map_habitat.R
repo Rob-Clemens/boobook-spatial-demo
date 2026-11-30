@@ -181,7 +181,7 @@ par(mar = c(0.5, 0.5, 3.5, 4))
 for (key in names(sets)) {
   plot(as_rank(maps[[key]]$region), col = hcl.colors(50, "viridis"), range = c(0, 1),
        ext = study_box, axes = FALSE, mar = NA, cex.main = 0.95,
-       main = sprintf("%s\n%d presence points, AUC of the map %.3f", sets[[key]],
+       main = sprintf("%s (colour = rank)\n%d presence points, AUC of the map %.3f", sets[[key]],
                       maps[[key]]$model$presences, maps[[key]]$model$map_auc_mean))
 }
 if (!is.null(close_up)) {

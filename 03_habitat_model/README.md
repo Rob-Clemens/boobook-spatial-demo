@@ -3,12 +3,22 @@
 **Goal:** a map of where the habitat looks like the places Boobooks are
 recorded, with an honest test of how well it works.
 
+The model learns from **embeddings**. An embedding is a list of 64 numbers
+that Google's AlphaEarth model gives every 10 m square of land, summing up
+what satellites see there through a year. Places that look alike get
+similar numbers. [Step 2](../02_alphaearth) explains more.
+
 Two questions are answered along the way:
 
 1. **Which records should the model learn from?** Every place a Boobook was
    recorded, or only places that matter in the breeding season?
 2. **Which method?** A simple linear classifier, or MaxEnt, the method most
    ecologists know?
+
+The **linear classifier** is a logistic regression: a weighted sum of the
+embedding numbers, with a penalty that shrinks unhelpful weights towards
+zero. **MaxEnt** (short for maximum entropy) is a widely used method for
+records without absences, which can also fit curved and stepped responses.
 
 ## What to install
 
@@ -33,7 +43,7 @@ included, so you can also start at any one of them.
 
 | Script | What it does | Time |
 |---|---|---|
-| [`01_make_training_points.R`](01_make_training_points.R) | Presence points from step 1, plus 3,000 random background points | seconds |
+| [`01_make_training_points.R`](01_make_training_points.R) | Presence points from step 1 that fall inside the study area (2,044 of the 2,577), plus 3,000 random background points | seconds |
 | [`01b_optional_sample_embeddings_1km.R`](01b_optional_sample_embeddings_1km.R) | Optional: looks up 1 km embeddings at your own points, with no account (see "10 m or 1 km?" below) | seconds |
 | [`02_make_effort_layer.R`](02_make_effort_layer.R) | Maps where people look for birds | 1 minute |
 | [`03_select_breeding_places.R`](03_select_breeding_places.R) | Picks out breeding-season places | seconds |
@@ -55,6 +65,12 @@ looked those up at 10 m with Google Earth Engine
 (`../02_alphaearth/python/03_sample_embeddings_at_points.py`, 25 minutes)
 and the result is included as `outputs/training_table.csv`, so you do not
 have to.
+
+Two scripts replace files that later scripts and steps build on:
+`02_make_effort_layer.R` replaces `../data/effort_bird_records_1km.tif`
+with today's counts, and `04_fit_habitat_models.R` replaces the fitted
+models in `results/`. Run them freely, but expect later numbers to shift a
+little. To get our versions back, download the repository again.
 
 ## The tables this step uses
 
@@ -102,10 +118,10 @@ the Powerful Owl and its nest trees, use 10 m.
 ### Presence and background
 
 A habitat model compares places where the species was recorded (presence)
-with a random sample of the whole study area (background). Background
-points are **not** absences. Nobody checked them. They describe what is
-available, so the model can learn what is different about the places with
-records.
+with a random sample of the study area (background), here kept at least
+500 m from any presence point. Background points are **not** absences.
+Nobody checked them. They describe what is available, so the model can
+learn what is different about the places with records.
 
 ### Records follow people
 
@@ -121,8 +137,9 @@ drawing the map.
 Nearby places look alike. If we train on a point and test on its neighbour
 100 m away, the model scores well without learning anything that carries to
 new country. So we cut the map into blocks of about 10 km and always test
-on whole blocks the model has never seen. The score is the AUC: 0.5 is a
-coin toss, 1.0 is perfect.
+on whole blocks the model has never seen. The blocks are dealt into five
+groups, called **folds**, and each fold takes a turn as the test set. The
+score is the AUC: 0.5 is a coin toss, 1.0 is perfect.
 
 ### A fair test, part 2: score the map, not the model
 
@@ -156,9 +173,10 @@ constant.
 
 ![Model comparison](figures/model_comparison.png)
 
-- **Knowing where birdwatchers go predicts Boobook records as well as the
-  habitat map does.** Effort alone scores 0.86. The best map scores 0.86.
-  This is the most important result of the step, and it is a warning.
+- **Knowing where birdwatchers go predicts Boobook records at least as
+  well as the habitat map does.** Effort alone scores 0.863. The best map
+  scores 0.855. This is the most important result of the step, and it is a
+  warning.
 - **The full model looks better than its map.** With the effort variable
   switched on, every model scores 0.89 to 0.91. Many studies would report
   that number. It mostly measures the birdwatchers.
@@ -166,14 +184,19 @@ constant.
   records** (0.86, 0.85, 0.85). The differences are smaller than the
   spread between test folds. The linear classifier is much simpler, a
   weighted sum of the embedding numbers, and ten times faster to fit.
-- **With only 70 places the linear classifier holds up better** (0.82
-  against 0.73 and 0.74), but look at the spread of the symbols: one test
-  fold scored 0.63 and another 0.93. Seventy points cannot give a steady
-  answer.
+- **With only 70 places the linear classifier scores higher** (0.82
+  against 0.73 and 0.74). But its penalty was chosen on the same test
+  folds that give the score, so part of that lead is the choosing. And
+  look at the spread of the symbols: one test fold scored 0.63 and another
+  0.93. Seventy points cannot give a steady answer.
 - **Seventy places did not match two thousand records** (0.82 against
-  0.86).
+  0.86). The two scores are measured on different test points, so treat
+  this as a hint, not a ranking.
 
 ![Habitat maps](figures/habitat_maps.png)
+
+*Colour shows rank, not probability: 1 is the most suitable cell in the
+panel and 0 the least.*
 
 The two maps agree broadly (correlation 0.82 at 1 km) but not in detail.
 
@@ -197,7 +220,7 @@ The close-up is the link to the talk. The Powerful Owl nest map there is a
 ## How sure is the map?
 
 A habitat map is a prediction. A second map should say how far to trust
-it. Most published habitat maps leave that second map out, and the reader
+it. Many published habitat maps leave that second map out, and the reader
 is left to assume the map is equally good everywhere.
 
 [`06_map_uncertainty.R`](06_map_uncertainty.R) makes the second map by asking one
@@ -213,8 +236,10 @@ each cell move?**
 
 For every 1 km cell we measure how far its rank moves between the maps
 being compared. We call that the **spread of rank**. A spread of 0 means
-the cell sits in the same place in every map. About 0.29 is what you would
-get if the cell were ranked at random.
+the cell sits in the same place in every map. In panels 1 and 2, which
+compare 30 maps, about 0.29 is what you would get if the cell were ranked
+at random each time. Panels 3 and 4 compare just two maps, and there
+random ranking would give about 0.21 for a typical cell.
 
 ![Four maps of uncertainty](figures/habitat_uncertainty.png)
 
@@ -232,15 +257,19 @@ lot, so we are not. All four panels use the same scale.*
   records, drawing a different sample of them hardly moves the map. It
   does not mean the map is right: see "steady is not the same as right"
   below.
-- **The method hardly matters.** The linear classifier and MaxEnt give
-  almost the same map (their ranks correlate 0.98). The choice people
-  argue about most makes the least difference here.
-- **Which records you trust matters two to three times more.** Swapping
-  all records for breeding-season places moves a typical cell by 0.06, and
-  one cell in ten by 0.18 or more, mostly in the west, the south and along
-  the coast. No bootstrap of either model on its own shows you this.
+- **The method hardly matters.** The linear classifier and MaxEnt (here
+  with straight-line and curved responses only) give almost the same map:
+  their ranks correlate 0.98. The choice people argue about most makes the
+  least difference here.
 - **Few records, much doubt.** A typical cell moves about four times as
   far in the map built from 70 places as in the map built from 2,044.
+- **Swapping all records for breeding-season places moves a typical cell
+  by 0.06**, three times as far as swapping the method, and one cell in
+  ten by 0.18 or more, mostly in the west, the south and along the coast.
+  But be careful what you conclude. The map built from 70 places is noisy
+  by itself (panel 2: a typical spread of 0.11), and that noise is enough
+  to explain most of this difference. So the comparison cannot separate
+  "which records" from "how few records".
 - **The test scores hid all of this.** The two maps score 0.86 and 0.82.
   Report only the score and they look almost equally trustworthy.
 - **With few records, the map is least sure where nobody looks.** In the
@@ -255,8 +284,9 @@ lot, so we are not. All four panels use the same scale.*
   saying "I do not know" far from the data.
 
 So which uncertainty should you report? All that you can. They answer
-different questions, and the doubt that comes from choosing which records
-to trust is one that a single model can never show.
+different questions. A bootstrap shows how much one model depends on the
+records it happened to get. Comparing models shows what the choices you
+made, of method and of records, did to the map.
 
 The maps are saved in `results/`:
 
@@ -279,6 +309,19 @@ The maps are saved in `results/`:
   do live in suburbs, but this is also what leftover observer bias would
   look like. Step 4, which uses sound recorders and repeat visits, is the
   proper check.
+- **The effort layer counts every bird record, the Boobook's own
+  included.** That could give "effort alone" a head start. We checked.
+  Boobook records are 0.3% of the records in the layer, and with them
+  taken out effort alone still scores 0.863.
+- **Background points are kept 500 m away from presence points.** That
+  makes the two groups a little easier to tell apart. We tested it with
+  1 km embeddings. Without the gap, every score for all records falls by
+  about 0.005 (effort alone to 0.859, the linear classifier's map from
+  0.830 to 0.825). The noisier scores for the 70 breeding-season places
+  fall by more. No conclusion changes.
+- **Records come from every year, the satellite data from 2017 to 2024.**
+  A place where a Boobook was recorded in 1995 is described as it looks
+  now.
 - **Breeding-season places are not nests.** They are places with a resident
   owl, located to about 100 m, and they need an observer who came back at
   least three times. That is why effort alone scores even higher for them

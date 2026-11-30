@@ -129,6 +129,10 @@ one_year <- function(state, keep) {
   f_sex <- f_sex[!settled]; f_age <- f_age[!settled]; f_base <- f_base[!settled]
 
   # 4. move: each floater left over drifts to a territory nearby
+  # Each row of "drift" is a running total of the chances of moving to
+  # territory 1, 2, 3, ... from where the floater is now, ending at 1. We
+  # draw a random number between 0 and 1 and count how many of the running
+  # totals it is above: that picks one territory, with the right chances.
   if (length(f_sex)) {
     f_base <- pmin(rowSums(drift[f_base, , drop = FALSE] < runif(length(f_sex))) + 1, n)
   }

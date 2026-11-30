@@ -31,11 +31,26 @@ looking, so each gets its own detection model.
 ### Pseudo zeros
 
 Bird records rarely say "I looked and found nothing". So we build stand-in
-surveys. If someone recorded another night bird (an Owlet-nightjar, a
+surveys. If someone recorded a night bird (a Boobook, an Owlet-nightjar, a
 Barking Owl) in a cell in a given week, somebody was out there at night.
-If no Boobook was recorded there that week, we count it as a visit that
-did not find one: a **pseudo zero**. Both the Birdata surveys and the
-public records are built this way.
+That cell and week is a visit. It counts as a detection if one of the
+records was a Boobook, and as a **pseudo zero** if none was. Both the
+Birdata surveys and the public records are built this way.
+
+**This has a cost, and it is a large one.** A week in which the only night
+bird recorded was a Boobook is a visit *only because the Boobook was
+found*. It could never have been a zero. That is true of 831 of the 956
+weeks with a Boobook in the public records, and of 443 of the 760 Birdata
+surveys with a Boobook. A visit that can only ever be a detection says
+nothing about how often owls are missed. So the detection chances for these two sources come out much too
+high, and these visits teach the model less than their numbers suggest.
+The recorders do not have this problem: a week of recording is a visit
+whether or not anything called.
+
+A stricter rule would count a visit only when a night bird *other than*
+the Boobook was recorded. That would keep 125 of the 956 public-record
+weeks with a Boobook, and 317 of the 760 Birdata surveys. We have not
+refitted the model that way.
 
 The Birdata table knows more about each visit: how many surveys there
 were that week, and what share of them started in daylight. The model uses
@@ -89,6 +104,11 @@ Rscript 03_fit_occupancy.R B
 Rscript 04_map_occupancy.R B
 ```
 
+In RStudio, *Source* fits and maps version B. To run A or Bs, or to run
+for longer, change one line near the top of the script: its header says
+which. Each run replaces that version's files in `results/`. For Bs those
+files are from our long run, and steps 5 and 6 are built on them.
+
 ## The tables this step uses
 
 All are in [`outputs/`](outputs), frozen as we used them. This is the
@@ -111,7 +131,7 @@ recorder, or one 1 km cell with surveys or records.
 | `kind` | `recorder` or `cell` |
 | `lon`, `lat` | The centre of that cell, in degrees |
 | five map layers | See "The map layers" below |
-| `ae_suitability_logit` | The habitat map from step 3 at that cell, on the logit scale |
+| `ae_suitability_logit` | The habitat map from step 3 at that cell, on the logit scale: a score p between 0 and 1 rewritten as log(p / (1 - p)), which spreads out values near 0 and 1 |
 
 **The three visit tables**: one row per visit.
 
@@ -188,6 +208,13 @@ The visit tables hold more rows than this (1,421 and 1,867). A few cells
 are visited week after week, and so that they do not dominate, the model
 uses at most 20 weeks from any one cell, chosen at random.
 
+**How to read the results.** The model is fitted by drawing thousands of
+plausible values for every number in it. These are called **samples**.
+For each effect we give the **interval** that holds the middle 95% of its
+samples: if the interval does not include zero, the effect is clear.
+**WAIC** is a score for comparing models fitted to the same data, and
+lower is better. This way of fitting is called **Bayesian**.
+
 **Three versions of the model**, as in the Powerful Owl work:
 
 | Version | Occupancy explained by | WAIC (lower is better) | Settled? |
@@ -198,12 +225,15 @@ uses at most 20 weeks from any one cell, chosen at random.
 
 - **The spatial version fits best.** Nearby cells are alike in ways the map
   layers do not explain. The model puts the reach of that likeness at
-  about 23 km, but cannot pin it down: anywhere from 5 to 64 km fits.
+  about 23 km, but cannot pin it down: anywhere from 5 to 64 km fits. (We
+  worked the reach out from the saved model. The script does not print
+  it.)
 - **Boobooks are at more sites than we confirmed.** All three versions
-  estimate that about 82 of the 114 recorder sites are occupied (77 to
-  88). We confirmed 75. Of the 1,286 cells with surveys or records, they
-  estimate about 970 are occupied (930 to 1,015). A Boobook was recorded
-  in 639.
+  estimate that about 82 of the 114 recorder sites are occupied (their
+  intervals run from 77 to 88). We confirmed 75. Of the 1,286 cells with
+  surveys or records, they estimate about 970 are occupied (intervals from
+  927 to 1,016). A Boobook was recorded in 639. Read the second figure
+  with the warning about pseudo zeros in mind.
 - **Recording longer finds more.** At an occupied site, the chance of
   confirming a Boobook in a week is about 23% with 10 hours of recording,
   44% with 25 hours and 62% with 50 hours.
@@ -213,13 +243,16 @@ uses at most 20 weeks from any one cell, chosen at random.
   the time, and any other Birdata survey about 75%. "Other" means dusk,
   night, dawn or no start time given: about a quarter of the surveys give
   none. A week with one public record finds a Boobook about 47% of the
-  time. These three figures are too high, for the reason given under
-  "Read the results with care".
+  time. But most of these visits hold a single survey or record, which
+  either is a Boobook or is not. So these three figures mostly describe
+  how the visits were built (see "Pseudo zeros" above). Do not read them
+  as how often an observer misses an owl.
 - **Adding the AlphaEarth habitat map did not help** (version B is no
   better than A, and the effect of the habitat map is indistinguishable
   from zero). For this common, widespread owl the ordinary layers already
-  carry the signal. For the Powerful Owl, a habitat specialist, the result
-  was different.
+  carry the signal. For the Powerful Owl, a habitat specialist, the talk
+  reports a different result. Those data are not public, so it cannot be
+  checked from this repository.
 - **In versions A and B, occupancy is higher** where the land is greener
   and where more people live. Tree cover nearby points the same way and
   sits right on the line: its interval just includes zero in version A
@@ -248,9 +281,11 @@ and below 1.1 is the usual target.
 - **A short run had not settled.** With 30,000 samples (21 minutes) the
   chains still disagreed: Rhat 1.49.
 - **A long run had.** With 300,000 samples (three and a half hours) every
-  Rhat is below 1.1. The effects of the map layers and the detection part
-  are at 1.01 or better. The two numbers that describe the spatial effect,
-  its strength and its reach, are the slowest to settle, at 1.05 and 1.07.
+  Rhat the script checks is below 1.1. It checks the effects of the map
+  layers, the detection part, and the two numbers that describe the
+  spatial effect, its strength and its reach. The first two groups are at
+  1.01 or better. The two spatial numbers are the slowest to settle, at
+  1.05 and 1.07.
 
 ```
 Rscript 03_fit_occupancy.R Bs 300000
@@ -262,8 +297,9 @@ worth for the number it knows least well. Here that is 190, for the reach
 of the spatial effect. A few hundred or more is comfortable, so 190 is on
 the low side. That is why the reach is so loosely pinned down.
 
-So we checked in a second way. We drew the occupancy of the 1,400 sites
-from each of the three chains separately. The three answers agree closely
+So we checked in a second way, by hand from the saved model. We took the
+occupancy of the 1,400 sites from each of the three chains separately. The
+three answers agree closely
 (correlations of 0.996 to 0.998), and no site differs between chains by
 more than 0.05. The maps are steady. For a paper we would still run it
 longer.
@@ -277,8 +313,8 @@ so plainly when the answer is "nearly".
 
 *Version B, for comparison.*
 
-Compare the right-hand maps. Version B looks confident everywhere (average
-spread 0.07). The spatial version is far less sure (average spread 0.25),
+Compare the right-hand maps, which use the same colour scale. Version B
+looks confident everywhere (average spread 0.07). The spatial version is far less sure (average spread 0.25),
 and least sure away from the recorders and surveys. The spatial version is
 the more honest of the two, which is why step 5 uses it.
 
@@ -294,10 +330,10 @@ to miss if you only ever run a script once.
 |---|---|
 | `03_fit_occupancy.R` | It fixes the starting point of the random numbers (`set.seed`). On our computer a second run of version A then gave exactly the same numbers. Another computer, or another version of R or of a package, can still differ. We did not repeat the long run of Bs to check it |
 | `04_map_occupancy.R`, versions A and B | Yes |
-| `04_map_occupancy.R`, version Bs | **No.** The spatial map uses fresh random draws, worked out on several processor threads at once. Fixing the starting point does not make it repeat: we tried |
+| `04_map_occupancy.R`, version Bs | **Not as we ran it.** The spatial map uses fresh random draws, and to save time the script spreads the work over four processor threads. With four threads, fixing the starting point does not make it repeat. With one thread it does: we checked both on 1,200 places. One thread takes about twice as long. To get a map that repeats, set `threads <- 1` near the top of the script |
 
 **How much does the spatial map change?** We drew it twice from the same
-fitted model.
+fitted model, on four threads.
 
 | | Two draws compared |
 |---|---|
@@ -314,7 +350,7 @@ change which cell comes first.
 **What to do about it:**
 
 1. **Run it more than once before you report anything.** If a finding
-   changes between runs, it was not a finding.
+   changes between runs, it is not yet a finding.
 2. **Report what stays the same.** Here that is the overall pattern, the
    number of recorders in each region to within about three, and the price
    of the regional rule (under one percent both times). It is not the
@@ -322,29 +358,34 @@ change which cell comes first.
 3. **Average several runs.** The average of two draws gave a plan that
    shared 91 of its 120 sites with each single-draw plan, where the two
    single-draw plans shared only 70 with each other. More draws steady it
-   further: the noise shrinks with the square root of the number of draws.
+   further: four draws halve the noise, and nine cut it to a third.
    Average the occupancy maps directly. Combine the spread maps as
    variances: square them, average them, add the variance between the
-   occupancy maps, and take the square root.
+   occupancy maps (dividing by the number of maps, not by one less), and
+   take the square root.
 4. **Treat near-ties as ties.** When many cells are within the noise of
    each other, choose among them on other grounds, such as access or land
    tenure, or keep the sites that are chosen in most runs.
-5. **Fix the seed where you can, and keep the files you used.** The maps
-   in `results/` are the ones steps 5 and 6 were run from, so those steps
-   give the same answer every time.
+5. **Fix the seed where you can, and keep the files you used.** A seed is
+   not always enough: work shared among several processor threads can
+   still come out differently, as it did here. If you need an exact
+   repeat, use one thread. The maps in `results/` are the ones steps 5 and
+   6 were run from, so those steps give the same answer every time.
 6. **Say which it was.** In a report, state what was fixed, what was
    averaged and what was a single run.
 
-The maps in this repository are a single draw, the one the default
-command gives.
+The maps in this repository are a single draw on four threads, as the
+script is set up to give.
 
 ## Read the results with care
 
-- **Pseudo zeros are a rough stand-in.** A Birdata survey or a public
-  record only counts as a visit if a night bird was recorded. Nights when
-  someone looked and recorded nothing at all are missing, so detection in
-  those two sources is overstated. The recorders do not have this problem:
-  a week of recording is a visit whether or not anything called.
+- **Pseudo zeros are a rough stand-in, and they flatter detection.** A
+  Birdata survey or a public record only counts as a visit if a night bird
+  was recorded, and the Boobook is one of those night birds. Nights when
+  someone looked and recorded nothing at all are missing, and most visits
+  with a Boobook exist only because of the Boobook. So detection in those
+  two sources is overstated, as "Pseudo zeros" above explains. The
+  recorder data are the sound part of this model.
 - **Most public records have no time of day.** Only some sources give
   one. We cannot check that the other night birds were recorded at night.
 - **The habitat map has already seen many of these records.** The public
@@ -359,8 +400,11 @@ command gives.
   help.
 - **The model assumes a cell stays occupied or empty** for the whole
   period (recorders 2020 to 2023, surveys and records since 2019).
-- **About 1 cell in 20 is unlike any place we surveyed.** There the map is
-  a guess.
+- **About 1 cell in 20 has a map layer outside the range at the places we
+  surveyed.** There the map is a guess. The check looks at one layer at a
+  time, so a cell inside every range can still be an unusual mix.
+- **The starting beliefs (priors) for the effects are the package's
+  defaults.** We did not test how much they matter.
 - **The uncertainty map from version B is too confident.** It only reflects
   uncertainty about the effects of the map layers.
 - **Almost everywhere looks more likely occupied than not.** The Boobook is

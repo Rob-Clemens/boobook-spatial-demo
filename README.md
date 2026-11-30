@@ -11,11 +11,13 @@ south-east Queensland.
 
 It is written for someone who has done a little R and wants to see how the
 pieces fit together. Every script explains what it does at the top, and has
-a comment on every step. Everything runs in R, with no accounts.
+a comment on every step. Every step runs in R with no accounts, except the
+optional step 2.
 
 > **Why the Boobook and not the Powerful Owl?** Powerful Owl nest sites are
 > sensitive, so their locations are not published. The Boobook is not
-> threatened, and exactly the same methods apply.
+> threatened, and the same methods apply, with the differences set out
+> below.
 
 ## If you came from the talk
 
@@ -27,7 +29,7 @@ a comment on every step. Everything runs in R, with no accounts.
 | Where to listen for chicks in new areas (10) | No step of its own. It ranks places by the occupancy map (step 4) multiplied by the 10 m habitat map (step 3) |
 | Following every territory, and where to monitor (11, 12) | [Step 6](06_population_model) |
 | Bayesian occupancy model: where owls are, and how sure we are (13) | [Step 4](04_occupancy_model) |
-| Where to place new sensors, 120 sensors, and the scenarios (14 to 16) | [Step 5](05_where_to_put_recorders), for one species. The regional minimum is the "at least 10 a region" scenario |
+| Where to place new sensors, 120 sensors, and the scenarios (14 to 16) | [Step 5](05_where_to_put_recorders), for one species. Its regional rule is the idea behind the talk's "at least 10 a region" scenario: plan 2 here uses 15, and 10 is a row of its price table |
 | Early detection of changes in community condition (17) | [Step 7](07_bird_communities) |
 
 ### Two differences from the talk
@@ -53,11 +55,13 @@ a comment on every step. Everything runs in R, with no accounts.
 
 In the talk, the nest-habitat model for the Powerful Owl scores 0.99 on
 country it has never seen (0.975 on the stricter test used here, with
-survey effort held constant). In this repository the Boobook habitat map
-scores 0.86, which is no better than knowing where birdwatchers go, and
-adding it to the occupancy model does not help.
+survey effort held constant). The score is the AUC: 0.5 is a coin toss and
+1 is perfect. Those two figures are from the talk: the Powerful Owl data
+are not public, so they cannot be checked here. In this repository the
+Boobook habitat map scores 0.86, which is no better than knowing where
+birdwatchers go, and adding it to the occupancy model does not help.
 
-That is not a failure. It is what you should expect:
+That is not a failure. We think three differences explain it:
 
 | | Powerful Owl in the talk | Southern Boobook here |
 |---|---|---|
@@ -67,8 +71,9 @@ That is not a failure. It is what you should expect:
 
 A sharp question about a specialist, answered with careful data, gives a
 sharp map. A loose question about a generalist, answered with chance
-sightings, mostly maps the observers. Steps 3 and 4 show how to tell the
-difference.
+sightings, mostly maps the observers. The three differences come
+together, so this repository cannot say which matters most. Steps 3 and 4
+show how to tell a map of habitat from a map of observers.
 
 ## The steps
 
@@ -124,7 +129,7 @@ them.*
 | Applying a linear model to embeddings, at 1 km and at 10 m read straight from cloud-optimised files | [`03_habitat_model/05_map_habitat.R`](03_habitat_model/05_map_habitat.R) |
 | Uncertainty maps: block bootstrap, and disagreement between methods and between record sets | [`03_habitat_model/06_map_uncertainty.R`](03_habitat_model/06_map_uncertainty.R) |
 | Building 1 km map layers in R from large public rasters, a catalogue search and a map service, with no accounts | [`04_occupancy_model/00_optional_make_map_layers.R`](04_occupancy_model/00_optional_make_map_layers.R) |
-| Pseudo-absences built from records of other night birds | [`04_occupancy_model/01_make_night_survey_table.R`](04_occupancy_model/01_make_night_survey_table.R) |
+| Pseudo-absences built from records of night birds, and what is wrong with them | [`04_occupancy_model/01_make_night_survey_table.R`](04_occupancy_model/01_make_night_survey_table.R) |
 | Integrated occupancy model of recorders, surveys and public records, with and without a spatial effect (`spOccupancy`) | [`04_occupancy_model/03_fit_occupancy.R`](04_occupancy_model/03_fit_occupancy.R) |
 | How much a result changes from run to run, and how to report it | [Step 4 guide, "Run it twice"](04_occupancy_model#run-it-twice-answers-that-change-a-little-each-time) |
 | Greedy spatial optimisation with spacing rules and a regional minimum | [`05_where_to_put_recorders/01_choose_recorder_sites.R`](05_where_to_put_recorders/01_choose_recorder_sites.R) |
@@ -133,10 +138,26 @@ them.*
 | Sentinel and reference sites shared among communities | [`07_bird_communities/03_choose_sensor_sites.R`](07_bird_communities/03_choose_sensor_sites.R) |
 | Earth Engine recipes for the embeddings | [`02_alphaearth`](02_alphaearth) |
 
+## Get the files
+
+1. At the top of this page on GitHub, click the green **Code** button,
+   then **Download ZIP**.
+2. Unpack the ZIP file: on Windows, right-click it and choose **Extract
+   All**. Do not work from inside the ZIP, because the scripts need to
+   save files.
+3. Open the unpacked folder and double-click `boobook-spatial-demo.Rproj`.
+   RStudio opens in the right folder.
+
+If you use git, clone the repository instead.
+
 ## What to install
 
-**R, version 4.2 or newer.** This installs every R package the repository
-uses:
+**R and RStudio.** We used R 4.6. Versions back to 4.2 should work, but we
+have not tested them.
+
+**The R packages.** In RStudio, open `install_packages.R` and click
+**Source**. It installs every package the repository uses, and lists the
+versions you have. From a terminal, the same thing is:
 
 ```
 Rscript install_packages.R
@@ -168,6 +189,15 @@ Scripts are numbered in the order they run. Each one moves into its own
 folder before it starts, so it does not matter whether you start in the
 project folder or in the step's folder.
 
+**A good first run:** open `01_occurrence_records/02_clean_records.R` and
+click *Source*. It needs no packages and no internet, takes a few seconds,
+and redraws the two pictures in that step's `figures` folder.
+
+A few scripts take a choice, such as which version of a model to fit. From
+a terminal you add it after the script's name (`Rscript
+04_occupancy_model/03_fit_occupancy.R A`). In RStudio you change one line
+near the top of the script: each script's header says which.
+
 **Expect small differences when you run things yourself.** Several of
 these methods draw random numbers, and people add records to the Atlas
 every day. Most scripts fix their random numbers so that you get our
@@ -184,6 +214,9 @@ about it.
 | `<step>/outputs/` | Tables and files that the step's scripts make | The tables the models are fitted to are included, frozen as we used them. Large files and files that are quick to remake are not |
 | `<step>/results/` | Finished products: maps, model summaries, site plans | Yes |
 | `<step>/figures/` | The pictures in the guides | Yes |
+
+Many numbers in the guides are in a file in `results/`. The others are
+printed on the screen by the script when it runs.
 
 Because the model-ready tables are included, you can open any step, see
 exactly what went into it, and run it without running the steps before it

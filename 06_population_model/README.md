@@ -21,8 +21,10 @@ itself uses nothing beyond R.
 
 ## Run it
 
-You need the maps from steps 3 and 4, which are included. Run the scripts in RStudio (open the project file, open a script, click
-*Source*) or with `Rscript` from a terminal.
+You need the maps from steps 3 and 4, which are included. Run the scripts
+in RStudio (open the project file, open a script, click *Source*) or with
+`Rscript` from a terminal. Run them in order: script 03 reads the runs
+that script 02 saves, which are not included.
 
 ```
 Rscript 01_make_territories.R Bs       # seconds
@@ -30,7 +32,8 @@ Rscript 02_run_population_model.R      # about 3 minutes
 Rscript 03_choose_monitoring_sites.R   # seconds
 ```
 
-`Bs` says which occupancy map from step 4 to use (the spatial version).
+`Bs` says which occupancy map from step 4 to use (the spatial version). In
+RStudio, *Source* uses Bs without being told.
 
 ## Why a population model?
 
@@ -83,21 +86,23 @@ Two futures are compared:
   about 0.79 a year.
 
 Each run lets the population settle for 100 years, then follows the same
-population into both futures. That way the two futures start level, and
-any difference between them is caused by the extra deaths.
+population into both futures. That way the two futures start level, and,
+averaged over the 100 runs, the difference between them is caused by the
+extra deaths.
 
 ## What a decline looks like
 
 ![What a decline looks like](figures/what_a_decline_looks_like.png)
 
-| What you could count | After 10 years | After 20 years | 20% down in year |
+| What the model counts | After 10 years | After 20 years | 20% down in year |
 |---|---|---|---|
 | Floaters | 29% left | 18% left | 2 |
 | Territories with a pair | 88% left | 75% left | 16 |
 | Territories with any owl | 96% left | 86% left | Not within 25 years |
 
-**The lesson: presence is the last sign to move.** When a territory holder
-dies, a floater takes its place, so the territory still has an owl. The
+**In this model, with these made-up rates, presence is the last sign to
+move.** When a territory holder dies, a floater takes its place, so the
+territory still has an owl. The
 pool of floaters drains first, then pairs break up, and only much later do
 territories fall empty. A survey that only asks "is there an owl here?"
 would still not see a 20% drop after 25 years. A survey that can tell a
@@ -123,7 +128,9 @@ Across the whole region that takes until **year 16**.
 
 The sites were chosen using half of the model runs. The chart shows what
 those sites do in the *other* half. Choosing and checking on the same runs
-would flatter the choice, because some sites look bad by chance.
+would flatter the choice, because some sites look bad by chance. This
+check guards against chance only. It cannot tell you whether the model
+itself is right.
 
 ## Read the results with care
 

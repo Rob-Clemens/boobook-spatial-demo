@@ -6,8 +6,8 @@
 # 2. Checks how precisely each record is located (and shows why it matters).
 # 3. Removes repeat records at exactly the same spot. Fifty records of one
 #    owl in one garden should not count fifty times.
-# 4. Keeps at most 3,000 points, chosen at random, so no single well-watched
-#    place dominates and later steps stay quick.
+# 4. Keeps at most 3,000 points, chosen at random, so that later steps stay
+#    quick. (Our download gave fewer than that, so none were dropped.)
 # 5. Draws two pictures so you can see what you have.
 #
 # Packages needed:  none beyond R itself

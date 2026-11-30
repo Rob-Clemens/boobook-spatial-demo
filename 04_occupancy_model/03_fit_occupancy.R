@@ -23,6 +23,11 @@
 # The default (30000) takes a few minutes and is enough to learn from.
 # For results you would publish, run much longer and check the model has
 # settled (see "Has the model settled?" below).
+# In RStudio, Source fits version B with 30000 samples. For another version
+# or a longer run, change "B" or 30000L in the two lines below that start
+# "model <-" and "n_samples <-".
+# Each run replaces that version's summary in results/. For Bs, the summary
+# there is from our long run (300000 samples, three and a half hours).
 # Inputs:   outputs/occupancy_sites.csv and the three outputs/visits_*.csv
 #           tables (from step 4b; included)
 
@@ -60,10 +65,13 @@ is_recorder <- sites$kind == "recorder"
 # visits. "cap" keeps at most that many visits per site, chosen at random.
 site_by_visit <- function(visits, describe_with, cap = Inf) {
   if (is.finite(cap)) {
+    # shuffle each site's visits, number them 1, 2, 3, ... in that shuffled
+    # order, and keep the ones numbered up to the cap
     visits$random <- runif(nrow(visits))
     visits <- visits[order(visits$site_key, visits$random), ]
     visits <- visits[ave(visits$random, visits$site_key, FUN = seq_along) <= cap, ]
   }
+  # back in date order; number each site's visits 1, 2, 3, ... (its columns)
   visits <- visits[order(visits$site_key, visits$iso_year, visits$iso_week), ]
   visit_number <- ave(rep(1, nrow(visits)), visits$site_key, FUN = cumsum)
   visited <- unique(visits$site_key)              # the sites this source went to
@@ -147,9 +155,21 @@ if (model == "Bs") {
   coords[same, ] <- coords[same, , drop = FALSE] +
     matrix(runif(2 * sum(same), -40, 40), ncol = 2)
   data$coords <- coords
+  # What the settings mean:
+  #   NNGP, n.neighbors   a shortcut that makes the spatial model fast enough
+  #                       to fit: each site is tied to its 10 nearest
+  #                       neighbours, not to every other site
+  #   cov.model           how likeness fades with distance ("exponential":
+  #                       quickly at first, then slowly)
+  #   phi.unif            how far the likeness may reach. The reach is
+  #                       3 / phi metres, so these two numbers allow any
+  #                       reach from 2 km to 80 km
+  #   sigma.sq.ig         a loose starting belief about how strong the
+  #                       spatial effect is
+  #   n.batch, batch.length   the samples are drawn in batches of 25, and
+  #                       the method tunes itself between batches
   fit <- spIntPGOcc(occ_formula, det_formulas, data = data,
                     NNGP = TRUE, n.neighbors = 10, cov.model = "exponential",
-                    # how far the spatial effect may reach: 2 km to 80 km
                     priors = list(phi.unif = c(3 / 80000, 3 / 2000),
                                   sigma.sq.ig = c(2, 1)),
                     n.batch = n_samples %/% 25, batch.length = 25,

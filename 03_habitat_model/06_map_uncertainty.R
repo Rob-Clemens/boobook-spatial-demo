@@ -27,7 +27,9 @@
 # suitable). So we measure how far each cell's rank moves: the "spread of
 # rank" (the standard deviation of its rank across the maps compared).
 # 0 means the cell is in the same place in every map. About 0.29 is what
-# you would get if the cell were ranked at random each time.
+# you would get from the 30 bootstrap maps if the cell were ranked at
+# random each time. Where only two maps are compared (questions 3 and 4),
+# random ranking would give about 0.21 for a typical cell.
 #
 # Why rank and not the suitability score itself? A heavily penalised model
 # gives nearly the same score everywhere. Its scores hardly move, so it can
@@ -180,7 +182,8 @@ writeRaster(c(on_the_map(method_spread, "method_spread_of_rank"),
             "results/boobook_disagreement_1km.tif", overwrite = TRUE, gdal = "COMPRESS=DEFLATE")
 
 write.csv(summary_table, "results/uncertainty_summary.csv", row.names = FALSE)
-cat("\nHow far a cell's rank moves (0 = not at all, about 0.29 = at random):\n")
+cat("\nHow far a cell's rank moves (0 = not at all; ranked at random would give\n",
+    "about 0.29 across 30 bootstrap maps, about 0.21 between two maps):\n", sep = "")
 print(summary_table, row.names = FALSE)
 
 # ---- picture --------------------------------------------------------------------------

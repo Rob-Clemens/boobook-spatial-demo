@@ -7,18 +7,23 @@
 # nobody submits "I did not see a Boobook".
 #
 # THE WORKAROUND: PSEUDO ZEROS
-# If someone recorded another night bird (a Barking Owl, an Owlet-nightjar)
-# in a 1 km cell in a given week, somebody was out there at night, looking
-# and listening. If no Boobook was recorded in that cell that week, we treat
-# it as a survey that missed, or had no, Boobook: a zero.
+# If someone recorded a night bird (a Boobook, a Barking Owl, an
+# Owlet-nightjar) in a 1 km cell in a given week, somebody was out there at
+# night, looking and listening. That cell and week is a "night survey". If
+# none of its records is a Boobook, we treat it as a survey that missed, or
+# had no, Boobook: a zero.
 #
 #     night survey  = a 1 km cell and week with at least one night-bird record
 #     detected  = 1   if any of those records is a Southern Boobook
 #     detected  = 0   otherwise (the pseudo zero)
 #
-# This is a rough stand-in for a real survey and it has known flaws, which
-# the README lists. The occupancy model is built to cope with missed
-# detections, which is exactly why it suits data like this.
+# A KNOWN FLAW
+# The Boobook is itself one of the night birds. So a week in which the only
+# night bird recorded was a Boobook is a night survey only BECAUSE the
+# Boobook was found: it could never have been a zero. Most night surveys
+# with a Boobook are like that, which makes detection look much better than
+# it is. The guide says how many, and what a stricter rule would keep. The
+# column n_species lets you apply the stricter rule yourself.
 #
 # Packages needed:  install.packages(c("httr", "jsonlite", "terra"))
 # Run it from this folder with:   Rscript 01_make_night_survey_table.R
