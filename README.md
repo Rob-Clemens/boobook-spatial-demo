@@ -26,7 +26,7 @@ order, or start at any step.
 |---|---|---|
 | [1. Occurrence records](01_occurrence_records) | Download records from the Atlas of Living Australia and clean them | R |
 | [2. AlphaEarth satellite data](02_alphaearth) | Get Google AlphaEarth embeddings: latest year, mean over years, neighbourhood functions, values at points | Earth Engine (JavaScript or Python) |
-| [3. Habitat model](03_habitat_model) | Train a simple model on the embeddings, test it fairly, compare it with MaxEnt, draw the map | R, plus two Earth Engine scripts in Python |
+| [3. Habitat model](03_habitat_model) | Train a simple model on the embeddings, test it fairly, compare it with MaxEnt, draw the map and a map of how sure it is | R, plus two Earth Engine scripts in Python |
 | [4. Occupancy model](04_occupancy_model) | Combine sound-recorder detections and public records, allowing for owls that were present but missed | R |
 | [5. Where to put recorders](05_where_to_put_recorders) | An optimisation problem: place recorders to improve the map most, with a minimum number in every region | R |
 | [6. Population model](06_population_model) | Follow territories through time and choose early-warning sites | R |

@@ -52,6 +52,7 @@ choose *Session > Set Working Directory > To Source File Location* first.
 | c | [`select_breeding_places.R`](select_breeding_places.R) | R | Picks out breeding-season places | seconds |
 | d | [`fit_habitat_models.R`](fit_habitat_models.R) | R | Fits and tests the models | 10 minutes |
 | e | [`map_habitat.py`](map_habitat.py) | Python | Draws the maps | 2 minutes |
+| f | [`map_uncertainty.R`](map_uncertainty.R) | R | Maps how sure the model is | 2 minutes |
 
 ```
 Rscript make_training_points.R
@@ -60,10 +61,12 @@ Rscript make_effort_layer.R
 Rscript select_breeding_places.R
 Rscript fit_habitat_models.R
 python map_habitat.py
+Rscript map_uncertainty.R
 ```
 
 No Earth Engine account? You can still read the scripts, and the finished
-1 km maps are in [`results/`](results) for use in step 4.
+1 km maps, with their uncertainty maps, are in [`results/`](results) for
+use in step 4.
 
 ## The ideas
 
@@ -145,6 +148,60 @@ constant.
 
 The two maps agree broadly (correlation 0.82 at 1 km) but not in detail.
 
+## How sure is the map?
+
+A habitat map is a prediction. A second map should say how far to trust
+it. Most published habitat maps leave that second map out, and the reader
+is left to assume the map is equally good everywhere.
+
+[`map_uncertainty.R`](map_uncertainty.R) makes the second map with a
+**bootstrap**:
+
+1. Re-draw the data: pick whole 10 km blocks at random, with replacement,
+   so some blocks are left out and some count twice.
+2. Refit the model on the re-drawn data and map it.
+3. Repeat 30 times.
+4. For every 1 km cell, measure how much its rank moves between the 30
+   maps.
+
+We call that last number the **spread of rank**. A spread of 0 means the
+cell sits in the same place in every map. About 0.29 is what you would get
+if the model knew nothing about the cell and ranked it at random.
+
+![Uncertainty of the two habitat maps](figures/habitat_uncertainty.png)
+
+*Dark: the cell keeps its place in every refit, so we are sure. Bright: its
+rank moves a lot, so we are not. Both panels use the same scale.*
+
+| Records used | Presence points | AUC of the map | Median spread of rank | One cell in ten is above |
+|---|---|---|---|---|
+| All records | 2,044 | 0.86 | 0.03 | 0.06 |
+| Breeding-season places | 70 | 0.82 | 0.11 | 0.18 |
+
+- **The test scores look alike. The uncertainty does not.** The two maps
+  score 0.86 and 0.82, yet a typical cell's rank moves about four times as
+  much in the map built from 70 places. Report only the score and the two
+  maps look almost equally trustworthy.
+- **With few records, the map is least sure where nobody looks.** In the
+  70-place map the typical spread is 0.05 where there are 15 or more bird
+  records nearby, and 0.12 where there are none.
+- **Steady is not the same as right.** The all-records map is just as
+  steady where nobody has ever recorded a bird (0.03) as where many people
+  have (0.03). All 30 refits learned from records gathered where people go,
+  so they share the same blind spots, and they agree with each other. A
+  bootstrap measures how much the map depends on which records we happened
+  to get. It does not measure bias. Step 4's spatial model is better at
+  saying "I do not know" far from the data.
+
+The maps are saved as `results/boobook_uncertainty_1km_<set>.tif`. Each
+file has two layers: the spread of rank shown above, and the spread of the
+suitability score itself.
+
+A useful by-product: the script checks that the weights from step 3d,
+applied in R to the 1 km embeddings in `data/alphaearth_1km.tif`, give the
+same 1 km map that Earth Engine drew (correlation 1.000). So once you have
+a fitted model, you need Earth Engine only for the 10 m close-up.
+
 ## Read the results with care
 
 - **The maps show rank, not probability.** A strongly penalised model keeps
@@ -175,6 +232,9 @@ The two maps agree broadly (correlation 0.82 at 1 km) but not in detail.
 
 - Change `min_weeks` in `select_breeding_places.R` to 2 or 4. How do the
   number of places and the score change?
+- In `map_uncertainty.R`, set `block_degrees` to 0.01, so the bootstrap
+  re-draws small blocks. Does the map look more certain or less? Which
+  answer do you believe, and why?
 - Change `block_degrees` in `fit_habitat_models.R` to 0.01 (about 1 km).
   What happens to the scores? If they go up, why is that not good news?
 - Look at the `with_effort_auc_mean` column in
