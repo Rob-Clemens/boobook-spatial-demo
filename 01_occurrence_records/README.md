@@ -40,7 +40,7 @@ Both are in [`outputs/`](outputs), frozen as we downloaded them on
 29 November 2026, so the later steps run without this one. Running the
 scripts replaces them with today's records.
 
-**`boobook_presence_points.csv`**: one row per distinct place, 2,577 rows.
+**`boobook_presence_points.csv`**: one row per distinct place, 2,574 rows.
 
 | lon | lat | year | uncertainty_m | data_resource | licence | record_id |
 |---|---|---|---|---|---|---|
@@ -57,11 +57,14 @@ scripts replaces them with today's records.
 | `licence` | The licence that record is shared under |
 | `record_id` | The Atlas's identifier. See the record at `https://biocache.ala.org.au/occurrences/` followed by this identifier |
 
-**`boobook_ala_raw.csv`** is the download before cleaning: 4,737 records,
+**`boobook_ala_raw.csv`** is the download before cleaning: 4,734 records,
 with the date of each.
 
 These tables are not ours. Each row keeps the licence in its `licence`
-column, and many allow non-commercial use only. See
+column, and many allow non-commercial use only. Three of the records we
+downloaded carried a licence that does not allow changed versions to be
+shared at all (NoDerivatives). The download script leaves such records
+out, so they are not in these tables. See
 [`../data/README.md`](../data/README.md).
 
 ## What you should get
@@ -69,8 +72,9 @@ column, and many allow non-commercial use only. See
 When we ran this on 29 November 2026:
 
 - 4,737 records downloaded
+- 3 left out, because their licence does not allow changed versions
 - 2,160 repeats at exactly the same spot removed
-- **2,577 presence points** kept
+- **2,574 presence points** kept
 
 Your numbers will be a little higher, because people add records every day.
 

@@ -169,10 +169,11 @@ licence applies, and `record_id` identifies the record in the Atlas. To
 see a full record, including the name of the observer where there is one,
 put its id on the end of `https://biocache.ala.org.au/occurrences/`.
 
-Of the 4,737 records downloaded, 3,522 are licensed for non-commercial
-use only (NC), 3 do not allow changed versions (ND: their values are
-copied here unchanged), and 7 are free of conditions (CC0). All but those
-7 ask for credit. If you reuse the tables, keep those columns with them,
+The download returned 4,737 records. Three carried a licence that does
+not allow changed versions to be shared (NoDerivatives, ND), so they are
+left out and the tables hold 4,734. Of those, 3,521 are licensed for
+non-commercial use only (NC) and 7 are free of conditions (CC0). All but
+those 7 ask for credit. If you reuse the tables, keep those columns with them,
 credit the Atlas of Living Australia and the suppliers, and follow each
 row's licence.
 

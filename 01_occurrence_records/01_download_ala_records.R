@@ -10,6 +10,9 @@
 # location. A record that is only known to the nearest 10 km would be
 # matched to the wrong forest, so we leave those out at the start.
 #
+# Records whose licence does not allow changed versions to be shared are
+# left out before the table is saved (see "licences" below).
+#
 # You do not need an account for this step, only an internet connection.
 # It takes about two minutes.
 #
@@ -100,10 +103,23 @@ repeat {
 records <- do.call(rbind, pages)
 records$date <- as.Date(as.POSIXct(as.numeric(records$event_ms) / 1000,
                                    origin = "1970-01-01", tz = "UTC"))
+
+# ---- licences that do not allow changed versions --------------------------------
+# Every record keeps the licence its supplier chose. A few use a
+# "NoDerivatives" licence (its name contains ND), which lets you pass a
+# record on only as it is. The tables built from these records are changed
+# versions (trimmed, and joined to satellite data), so we leave those
+# records out before anything is saved.
+all_downloaded <- nrow(records)
+no_changes_allowed <- grepl("ND", records$licence, fixed = TRUE)
+records <- records[!no_changes_allowed, ]
 write.csv(records, "outputs/boobook_ala_raw.csv", row.names = FALSE)
 
 # ---- report -------------------------------------------------------------------
-cat("\nSaved", nrow(records), "of", total, "records to outputs/boobook_ala_raw.csv\n")
+cat("\nDownloaded", all_downloaded, "of", total, "records.\n")
+cat("Left out", sum(no_changes_allowed),
+    "whose licence does not allow changed versions (ND).\n")
+cat("Saved", nrow(records), "records to outputs/boobook_ala_raw.csv\n")
 if (total > search_limit) {
   cat("NOTE: the search stops at", search_limit, "records, so", total - search_limit,
       "were not downloaded. For a species with more records, use the ALA's\n",

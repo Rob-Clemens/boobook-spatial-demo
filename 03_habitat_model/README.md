@@ -43,7 +43,7 @@ included, so you can also start at any one of them.
 
 | Script | What it does | Time |
 |---|---|---|
-| [`01_make_training_points.R`](01_make_training_points.R) | Presence points from step 1 that fall inside the study area (2,044 of the 2,577), plus 3,000 random background points | seconds |
+| [`01_make_training_points.R`](01_make_training_points.R) | Presence points from step 1 that fall inside the study area (2,041 of the 2,574), plus 3,000 random background points | seconds |
 | [`01b_optional_sample_embeddings_1km.R`](01b_optional_sample_embeddings_1km.R) | Optional: looks up 1 km embeddings at your own points, with no account (see "10 m or 1 km?" below) | seconds |
 | [`02_make_effort_layer.R`](02_make_effort_layer.R) | Maps where people look for birds | 1 minute |
 | [`03_select_breeding_places.R`](03_select_breeding_places.R) | Picks out breeding-season places | seconds |
@@ -76,8 +76,10 @@ little. To get our versions back, download the repository again.
 
 All are in [`outputs/`](outputs), frozen as we used them.
 
-**`training_table.csv`**: one row per point, 5,044 rows. This is what the
-models are fitted to.
+**`training_table.csv`**: one row per point, 5,041 rows (2,041 presence
+points and 3,000 background points). This is what the models are fitted
+to. It is three presence points shorter than the table behind the results
+below: see the first note under "Read the results with care".
 
 | lon | lat | pa | record_id | data_resource | licence | latest_A00 | ... | mean_A63 |
 |---|---|---|---|---|---|---|---|---|
@@ -298,6 +300,15 @@ The maps are saved in `results/`:
 
 ## Read the results with care
 
+- **The tables are three records shorter than the ones the models saw.**
+  The results in this guide were fitted with 2,044 presence points. Three
+  of those records carried a licence that does not allow changed versions
+  to be shared, so we have taken them out of the tables, which now hold
+  2,041. We refitted without them to check. Effort alone stays at 0.863,
+  the linear classifier's map moves from 0.855 to 0.856, and no average
+  score moves by more than 0.002. If you run script 04 you will see those
+  slightly different numbers, and the scores of the single test folds will
+  differ by more.
 - **The maps show rank, not probability.** A strongly penalised model keeps
   all its scores close together, so we colour each map by rank.
 - **AUC here compares presences with background, not with true absences.**
