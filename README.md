@@ -3,9 +3,9 @@
 **From owl records to a survey plan, one step at a time.**
 
 This repository is a teaching example. It walks through the methods behind
-the talk *Improving survey design and distribution estimates for Powerful
+the talk [*Improving survey design and distribution estimates for Powerful
 Owl using passive acoustic monitoring, occupancy modelling, and spatial
-optimisation* (Ecological Society of Australia conference, 2026), using a
+optimisation*](https://docs.google.com/presentation/d/1QAqZnFyeXFMSmILoPHg_epnGlCajdICS/edit?usp=sharing&ouid=101585741968576316721&rtpof=true&sd=true) (Ecological Society of Australia conference, 2026), using a
 common and widespread owl, the Southern Boobook (*Ninox boobook*), in
 south-east Queensland.
 
